@@ -1,0 +1,2311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revive & Co. Physical Therapy Design System</title>
+  <meta name="description" content="A premium design system for a local physical therapy clinic website.">
+  <link rel="stylesheet" href="barbershop-landing-51.aura.build/assets/css2_13ddf91fdf43.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #8fd1c7;
+      --gold-light: #c9f1ec;
+      --gold-dark: #0e6f6a;
+      --black: #071c22;
+      --black-light: #0d2a31;
+      --black-medium: #123942;
+      --white: #fbfffd;
+      --white-dim: #e8f3f1;
+      --gray: #6d8589;
+      --gray-light: #a9bdc0;
+      --teal: #0e6f6a;
+      --aqua: #79c8c0;
+      --mint: #e5f7f3;
+      --coral: #ef7d67;
+      --sage: #91b7a7;
+      --amber: #d5b76f;
+      --danger: #c84d42;
+      --success: #1b8f64;
+      --line: rgba(251, 255, 253, 0.14);
+      --line-dark: rgba(7, 28, 34, 0.13);
+      --glass: rgba(251, 255, 253, 0.72);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --display: "Bebas Neue", Impact, sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+      --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --container: min(1200px, calc(100vw - 32px));
+      --radius: 8px;
+      --shadow: 0 24px 70px rgba(7, 28, 34, 0.16);
+      --shadow-dark: 0 28px 90px rgba(0, 0, 0, 0.36);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: var(--sans);
+      background:
+        linear-gradient(180deg, #f8fcfb 0%, #eef7f5 36%, #fbfffd 100%);
+      color: var(--black);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      opacity: 0.06;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      background-image: radial-gradient(circle at 1px 1px, #071c22 1px, transparent 0);
+      background-size: 5px 5px;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { border: 0; background: none; cursor: pointer; }
+
+    .page-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      z-index: 2000;
+      background: linear-gradient(90deg, var(--aqua), var(--coral), var(--gold-light));
+      box-shadow: 0 0 22px rgba(121, 200, 192, 0.65);
+    }
+
+    .bg-grid,
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(14, 111, 106, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 111, 106, 0.055) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: var(--shadow);
+    }
+
+    #tooltip {
+      position: fixed;
+      z-index: 2500;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(12px, 12px);
+      padding: 8px 10px;
+      border-radius: 4px;
+      color: var(--white);
+      background: rgba(7, 28, 34, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Navigation: intentionally keeps the barbershop class vocabulary. */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.45rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--white);
+      transition: all 0.4s var(--ease-out-quart);
+    }
+
+    .nav.scrolled {
+      padding: 1rem 3rem;
+      background: rgba(7, 28, 34, 0.84);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(143, 209, 199, 0.18);
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 1.8rem;
+      letter-spacing: 0.15em;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo .logo-ampersand {
+      color: var(--gold);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(251, 255, 253, 0.72);
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.35s var(--ease-out-expo);
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 0.78rem 1.45rem;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      transition: all 0.4s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--black);
+      box-shadow: 0 0 26px rgba(143, 209, 199, 0.34);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 1001;
+    }
+
+    .nav-hamburger span {
+      width: 28px;
+      height: 1px;
+      background: var(--white);
+      transition: all 0.3s ease;
+    }
+
+    .nav-hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-nav {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      background:
+        linear-gradient(rgba(7, 28, 34, 0.96), rgba(7, 28, 34, 0.96)),
+        url("barbershop-landing-51.aura.build/assets/photo-1633681926022-84c23e8cb2_d17fc64bbeff.avif") center/cover;
+      transition: all 0.5s var(--ease-out-expo);
+    }
+
+    .mobile-nav.active { opacity: 1; visibility: visible; }
+
+    .mobile-nav a {
+      font-family: var(--display);
+      font-size: 2.6rem;
+      letter-spacing: 0.15em;
+      color: var(--white-dim);
+    }
+
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* First fold: barbershop structure, clinic intent, animation demos. */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(121, 200, 192, 0.28), transparent 24rem),
+        radial-gradient(circle at 20% 85%, rgba(239, 125, 103, 0.18), transparent 22rem),
+        linear-gradient(120deg, rgba(7, 28, 34, 0.98) 0%, rgba(7, 28, 34, 0.96) 48%, rgba(7, 28, 34, 0.78) 100%),
+        url("barbershop-landing-51.aura.build/assets/photo-1621605815971-fbc98d6650_2ef33d15070f.avif") center/cover;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(143, 209, 199, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(143, 209, 199, 0.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 55% 45%, black, transparent 78%);
+    }
+
+    .hero::after {
+      content: "REVIVE";
+      position: absolute;
+      right: -0.05em;
+      bottom: -0.24em;
+      font-family: var(--display);
+      font-size: clamp(10rem, 27vw, 30rem);
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.035);
+      pointer-events: none;
+    }
+
+    #fog-canvas-sec12 {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.62;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 5rem 5rem;
+    }
+
+    .hero-tag,
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tag { opacity: 0; transform: translateY(30px); animation: fadeUp 0.8s var(--ease-out-expo) 0.35s forwards; }
+
+    .hero-tag-line,
+    .section-tag-line {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-tag-text,
+    .section-tag-text {
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--display);
+      font-size: clamp(3.5rem, 7vw, 7.2rem);
+      line-height: 0.92;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+
+    .hero-title span {
+      display: block;
+      opacity: 0;
+      transform: translateY(60px);
+    }
+
+    .hero-title span:nth-child(1) { animation: fadeUp 1s var(--ease-out-expo) 0.55s forwards; }
+    .hero-title span:nth-child(2) { animation: fadeUp 1s var(--ease-out-expo) 0.7s forwards; }
+    .hero-title span:nth-child(3) { animation: fadeUp 1s var(--ease-out-expo) 0.85s forwards; }
+
+    .hero-title .title-stroke {
+      -webkit-text-stroke: 1.3px rgba(251, 255, 253, 0.72);
+      color: transparent;
+    }
+
+    .hero-title .title-gold {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+      font-size: 0.66em;
+      letter-spacing: 0;
+    }
+
+    .hero-desc {
+      max-width: 470px;
+      margin-bottom: 2.5rem;
+      padding-left: 1.5rem;
+      border-left: 1px solid rgba(143, 209, 199, 0.34);
+      color: rgba(251, 255, 253, 0.75);
+      font-size: 1rem;
+      line-height: 1.85;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s var(--ease-out-expo) 1.05s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s var(--ease-out-expo) 1.2s forwards;
+    }
+
+    .btn-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      overflow: hidden;
+      padding: 1.08rem 2.35rem;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: translateX(-105%) skewX(-18deg);
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: -160%;
+      opacity: 0;
+      background: conic-gradient(from 90deg, transparent 0 74%, var(--white), var(--coral), transparent);
+      animation: spinBeam 3s linear infinite;
+      transition: opacity 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 36px rgba(143, 209, 199, 0.34);
+    }
+
+    .btn-primary:hover::before { transform: translateX(105%) skewX(-18deg); }
+    .btn-primary:hover::after { opacity: 0.55; }
+    .btn-primary span, .btn-primary svg { position: relative; z-index: 2; }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 850;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      transition: color 0.3s ease;
+    }
+
+    .btn-outline:hover { color: var(--gold); }
+    .btn-outline svg { transition: transform 0.3s ease; }
+    .btn-outline:hover svg { transform: translateX(4px); }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      width: min(570px, 100%);
+      margin-top: 4rem;
+      border: 1px solid rgba(143, 209, 199, 0.18);
+      background: rgba(143, 209, 199, 0.18);
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s var(--ease-out-expo) 1.35s forwards;
+    }
+
+    .hero-proof div {
+      min-height: 96px;
+      padding: 1rem;
+      background: rgba(7, 28, 34, 0.56);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-proof strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 2.1rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+    }
+
+    .hero-proof span {
+      display: block;
+      margin-top: 0.35rem;
+      color: rgba(251, 255, 253, 0.64);
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      line-height: 1.45;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .hero-image {
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 7rem 4rem 4rem 0;
+    }
+
+    .hero-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      filter: saturate(0.78) hue-rotate(120deg) contrast(1.05);
+      scale: 1.12;
+      animation: heroImgReveal 1.8s var(--ease-out-expo) 0.25s forwards;
+    }
+
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, var(--black) 0%, transparent 34%),
+        linear-gradient(to top, var(--black) 0%, transparent 26%);
+      pointer-events: none;
+    }
+
+    .hero-showcase {
+      position: relative;
+      z-index: 4;
+      width: min(520px, 100%);
+      transform-style: preserve-3d;
+      animation: hover-float-sec12 5s ease-in-out infinite;
+    }
+
+    .showcase-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 610px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.045)),
+        rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(22px);
+      box-shadow: var(--shadow-dark);
+    }
+
+    .showcase-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background:
+        linear-gradient(135deg, rgba(143, 209, 199, 0.6), transparent 36%, rgba(239, 125, 103, 0.32) 82%, transparent);
+      opacity: 0.45;
+      pointer-events: none;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      padding: 1px;
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .showcase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.5rem 0.72rem;
+      border: 1px solid rgba(143, 209, 199, 0.22);
+      border-radius: 999px;
+      color: rgba(251, 255, 253, 0.82);
+      background: rgba(7, 28, 34, 0.42);
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 0 rgba(143, 209, 199, 0.42);
+      animation: pulse-sec12 2s infinite;
+    }
+
+    .body-scan {
+      position: relative;
+      min-height: 345px;
+      display: grid;
+      place-items: center;
+      padding: 2.4rem;
+    }
+
+    .body-scan::before {
+      content: "";
+      position: absolute;
+      width: 330px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid rgba(143, 209, 199, 0.2);
+      animation: morph 8s ease-in-out infinite;
+    }
+
+    .body-scan::after {
+      content: "";
+      position: absolute;
+      width: 250px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(143, 209, 199, 0.18), transparent 68%);
+      filter: blur(8px);
+      animation: spotlight-sec12 8s ease-in-out infinite alternate;
+    }
+
+    .body-scan svg {
+      position: relative;
+      z-index: 1;
+      width: min(250px, 74vw);
+      filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.32));
+    }
+
+    .draw-path {
+      stroke-dasharray: 700;
+      stroke-dashoffset: 700;
+      animation: dash 2s var(--ease-out-expo) forwards;
+    }
+
+    .care-stack {
+      position: relative;
+      height: 150px;
+      margin: 0 1.2rem 1.2rem;
+    }
+
+    .care-card {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(7, 28, 34, 0.66);
+      backdrop-filter: blur(18px);
+      animation: cardStackCycle 12s infinite ease-in-out;
+    }
+
+    .care-card:nth-child(2) { animation-delay: -4s; }
+    .care-card:nth-child(3) { animation-delay: -8s; }
+
+    .care-card b { display: block; font-size: 0.95rem; }
+    .care-card small { display: block; margin-top: 0.25rem; color: rgba(251, 255, 253, 0.58); }
+
+    .care-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      background: rgba(143, 209, 199, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(143, 209, 199, 0.22);
+    }
+
+    .grow-bar {
+      width: 44px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--gold);
+      transform-origin: left center;
+      animation: grow 1.4s var(--ease-out-expo) infinite alternate;
+    }
+
+    .showcase-float {
+      position: absolute;
+      left: -42px;
+      bottom: 88px;
+      width: 230px;
+      padding: 1rem;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-dark);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .showcase-float strong { display: block; margin-bottom: 0.35rem; color: var(--gold); }
+    .showcase-float span { color: rgba(251, 255, 253, 0.68); font-size: 0.82rem; line-height: 1.5; }
+
+    .marquee-section {
+      padding: 2rem 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(143, 209, 199, 0.14);
+      border-bottom: 1px solid rgba(143, 209, 199, 0.14);
+      background: var(--black);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 2.4rem;
+      padding: 0 2.4rem;
+      white-space: nowrap;
+    }
+
+    .marquee-item span {
+      font-family: var(--display);
+      font-size: 1.25rem;
+      letter-spacing: 0.2em;
+      color: rgba(251, 255, 253, 0.42);
+      text-transform: uppercase;
+    }
+
+    .marquee-item .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .section {
+      position: relative;
+      padding: 7rem 5rem;
+      overflow: hidden;
+    }
+
+    .section.light {
+      background:
+        radial-gradient(circle at 90% 20%, rgba(143, 209, 199, 0.22), transparent 26rem),
+        linear-gradient(180deg, #fbfffd, #eef7f5);
+    }
+
+    .section.dark {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(143, 209, 199, 0.16), transparent 28rem),
+        linear-gradient(180deg, var(--black), #09252c);
+      color: var(--white);
+    }
+
+    .section-inner {
+      width: min(1220px, 100%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-header,
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      gap: 3rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(2.7rem, 5vw, 5.4rem);
+      line-height: 0.95;
+      letter-spacing: 0.05em;
+      color: inherit;
+    }
+
+    .section-title .italic {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-dark);
+      letter-spacing: 0;
+    }
+
+    .dark .section-title .italic { color: var(--gold); }
+
+    .section-copy,
+    .services-header-right p {
+      color: var(--gray);
+      line-height: 1.85;
+      font-size: 0.98rem;
+    }
+
+    .dark .section-copy,
+    .dark .services-header-right p { color: rgba(251, 255, 253, 0.66); }
+
+    .spec-grid,
+    .services-grid,
+    .component-grid,
+    .motion-grid,
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .spec-card,
+    .service-card,
+    .component-card,
+    .motion-card,
+    .icon-card,
+    .chart-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .dark .spec-card,
+    .dark .service-card,
+    .dark .component-card,
+    .dark .motion-card,
+    .dark .icon-card,
+    .dark .chart-card {
+      border-color: rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .spec-card:hover,
+    .service-card:hover,
+    .component-card:hover,
+    .motion-card:hover,
+    .icon-card:hover,
+    .chart-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(14, 111, 106, 0.36);
+      box-shadow: var(--shadow);
+    }
+
+    .dark .spec-card:hover,
+    .dark .service-card:hover,
+    .dark .component-card:hover,
+    .dark .motion-card:hover,
+    .dark .icon-card:hover,
+    .dark .chart-card:hover {
+      border-color: rgba(143, 209, 199, 0.42);
+      box-shadow: var(--shadow-dark);
+    }
+
+    .spec-card { padding: 1.45rem; min-height: 210px; }
+    .spec-card h3, .component-card h3, .motion-card h3 { margin-bottom: 0.75rem; font-size: 1.05rem; color: inherit; }
+    .spec-card p, .component-card p, .motion-card p { color: var(--gray); line-height: 1.7; font-size: 0.9rem; }
+    .dark .spec-card p, .dark .component-card p, .dark .motion-card p { color: rgba(251, 255, 253, 0.64); }
+
+    .spec-meta {
+      display: block;
+      margin-bottom: 1rem;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .dark .spec-meta { color: var(--gold); }
+
+    .type-table,
+    .color-table,
+    .component-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .type-table th,
+    .type-table td,
+    .color-table th,
+    .color-table td,
+    .component-table th,
+    .component-table td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--line-dark);
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    .type-table th,
+    .color-table th,
+    .component-table th {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background: rgba(229, 247, 243, 0.72);
+    }
+
+    .type-table td code,
+    .color-table td code,
+    .component-table td code {
+      font-family: var(--mono);
+      font-size: 0.76em;
+      color: var(--teal);
+    }
+
+    .type-sample-h1 { font-family: var(--display); font-size: 4.2rem; line-height: 0.9; letter-spacing: 0.04em; }
+    .type-sample-h2 { font-family: var(--display); font-size: 3.2rem; line-height: 0.95; letter-spacing: 0.05em; }
+    .type-sample-serif { font-family: var(--serif); font-size: 2rem; font-style: italic; color: var(--gold-dark); }
+
+    .color-chip {
+      width: 58px;
+      height: 42px;
+      border: 1px solid rgba(7, 28, 34, 0.14);
+      background: var(--chip);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .service-card {
+      padding: 3rem 2rem;
+      min-height: 320px;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .service-card::before,
+    .flashlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(700px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(14, 111, 106, 0.16), transparent 42%);
+      transition: opacity 0.45s ease;
+    }
+
+    .service-card:hover::before,
+    .flashlight-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 2.2rem;
+      color: var(--gold-dark);
+      border: 1px solid rgba(14, 111, 106, 0.18);
+      background: linear-gradient(180deg, rgba(14, 111, 106, 0.11), rgba(14, 111, 106, 0.03));
+      transition: transform 0.35s var(--ease-elastic);
+    }
+
+    .service-card:hover .service-icon { transform: scale(1.1) rotate(-2deg); }
+
+    .service-name {
+      position: relative;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--black);
+    }
+
+    .service-desc {
+      position: relative;
+      color: var(--gray);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .service-price-row {
+      position: relative;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .service-price {
+      font-family: var(--display);
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      color: var(--gold-dark);
+    }
+
+    .service-duration {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    .service-arrow {
+      position: absolute;
+      right: 1.6rem;
+      top: 1.6rem;
+      opacity: 0;
+      transform: translate(-10px, 10px);
+      color: var(--gold-dark);
+      transition: all 0.35s var(--ease-out-expo);
+    }
+
+    .service-card:hover .service-arrow {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    .component-card,
+    .motion-card,
+    .icon-card {
+      padding: 1.4rem;
+      min-height: 260px;
+    }
+
+    .component-demo {
+      position: relative;
+      margin-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .input-demo {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--line-dark);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--black);
+      outline: 0;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .input-demo:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(14, 111, 106, 0.12);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.52rem 0.72rem;
+      border: 1px solid rgba(14, 111, 106, 0.18);
+      background: rgba(229, 247, 243, 0.8);
+      color: var(--teal);
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tooltip-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      color: var(--white);
+      background: var(--teal);
+    }
+
+    .tooltip-box {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 10px);
+      width: 180px;
+      padding: 0.7rem;
+      color: var(--white);
+      background: var(--black);
+      transform: translateX(-50%) translateY(10px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s var(--ease-elastic);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .tooltip-trigger:hover .tooltip-box {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .modal-demo {
+      position: relative;
+      width: 100%;
+      min-height: 170px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-dark);
+      background:
+        linear-gradient(135deg, rgba(7, 28, 34, 0.72), rgba(7, 28, 34, 0.45)),
+        url("barbershop-landing-51.aura.build/assets/photo-1633681926022-84c23e8cb2_e6bc846c0450.avif") center/cover;
+    }
+
+    .modal-window {
+      width: min(260px, 90%);
+      padding: 1rem;
+      color: var(--black);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      animation: animationIn 1.4s var(--ease-out-expo) infinite alternate;
+    }
+
+    .motion-stage {
+      min-height: 170px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background:
+        linear-gradient(90deg, rgba(143, 209, 199, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(143, 209, 199, 0.05) 1px, transparent 1px),
+        rgba(255, 255, 255, 0.04);
+      background-size: 28px 28px;
+    }
+
+    .animate-beam {
+      position: relative;
+      width: 160px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--black);
+      background: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .animate-beam::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 44px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.72), transparent);
+      animation: beam 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .text-clip-anim {
+      overflow: hidden;
+      font-family: var(--display);
+      font-size: 4rem;
+      line-height: 0.95;
+      color: var(--gold);
+    }
+
+    .text-clip-anim span {
+      display: inline-block;
+      animation: textSlide 1.2s var(--ease-out-expo) infinite alternate;
+    }
+
+    .bars {
+      display: flex;
+      align-items: end;
+      gap: 0.65rem;
+      height: 110px;
+    }
+
+    .bars i {
+      display: block;
+      width: 34px;
+      height: var(--h);
+      background: linear-gradient(180deg, var(--gold), var(--teal));
+      transform-origin: bottom;
+      animation: grow 1.4s var(--ease-out-expo) infinite alternate;
+    }
+
+    .bars i:nth-child(2) { animation-delay: 0.16s; background: linear-gradient(180deg, var(--coral), #f4ad9c); }
+    .bars i:nth-child(3) { animation-delay: 0.32s; }
+    .bars i:nth-child(4) { animation-delay: 0.48s; background: linear-gradient(180deg, var(--amber), var(--gold-light)); }
+
+    .slide-container {
+      aspect-ratio: 3 / 4;
+      min-width: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.055);
+      overflow: hidden;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    #slider {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 1rem;
+      mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+    }
+
+    #slider .slide-container {
+      flex: 0 0 min(82vw, 360px);
+      scroll-snap-align: center;
+      padding: 1.2rem;
+    }
+
+    .pagination-dots,
+    #pagination-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 1.2rem;
+    }
+
+    .pagination-dots button,
+    #pagination-dots button {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .pagination-dots button.active,
+    #pagination-dots button.active {
+      transform: scale(1.35);
+      background: var(--gold);
+    }
+
+    .gallery {
+      padding: 0 5rem 7rem;
+      background: #fbfffd;
+    }
+
+    .gallery-header { text-align: center; margin-bottom: 4rem; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      min-height: 270px;
+      background: var(--black);
+    }
+
+    .gallery-item:nth-child(1) { grid-column: 1 / 5; }
+    .gallery-item:nth-child(2) { grid-column: 5 / 9; }
+    .gallery-item:nth-child(3) { grid-column: 9 / 13; }
+    .gallery-item:nth-child(4) { grid-column: 1 / 7; }
+    .gallery-item:nth-child(5) { grid-column: 7 / 13; }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.72) hue-rotate(120deg) contrast(1.05);
+      opacity: 0.78;
+      transition: transform 0.65s var(--ease-out-expo), opacity 0.65s ease, filter 0.65s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+      opacity: 1;
+      filter: saturate(0.86) hue-rotate(120deg) contrast(1.08);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: end;
+      padding: 1.5rem;
+      color: var(--white);
+      background: linear-gradient(to top, rgba(7, 28, 34, 0.82), transparent 58%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .testimonials {
+      position: relative;
+      padding: 7rem 5rem;
+      color: var(--white);
+      background: var(--black);
+      overflow: hidden;
+    }
+
+    .testimonial-bg-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--display);
+      font-size: 20vw;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.035);
+      pointer-events: none;
+    }
+
+    .testimonial-slider {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .testimonial-item {
+      display: none;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .testimonial-item.active { display: block; }
+
+    .testimonial-stars { display: flex; justify-content: center; gap: 0.35rem; color: var(--amber); margin-bottom: 1.5rem; }
+
+    .testimonial-quote {
+      margin-bottom: 2rem;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 3vw, 2.4rem);
+      line-height: 1.45;
+      color: var(--white-dim);
+    }
+
+    .testimonial-author-name {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+    }
+
+    .testimonial-author-title {
+      margin-top: 0.35rem;
+      color: rgba(251, 255, 253, 0.55);
+      font-size: 0.78rem;
+    }
+
+    .testimonial-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .testimonial-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-dot.active {
+      width: 28px;
+      border-radius: 99px;
+      background: var(--gold);
+    }
+
+    .booking {
+      padding: 7rem 5rem;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(239, 125, 103, 0.14), transparent 24rem),
+        #eef7f5;
+    }
+
+    .booking-inner {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .booking-image {
+      position: relative;
+      height: 580px;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .booking-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.7) hue-rotate(120deg);
+      opacity: 0.86;
+    }
+
+    .booking-image::after {
+      content: "";
+      position: absolute;
+      inset: 1.4rem -1.4rem -1.4rem 1.4rem;
+      z-index: -1;
+      border: 1px solid var(--gold-dark);
+    }
+
+    .booking-form-wrapper { padding-left: 0; }
+
+    .booking-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .form-group label {
+      font-size: 0.64rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      min-height: 50px;
+      padding: 0 1rem;
+      border: 1px solid rgba(7, 28, 34, 0.14);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--black);
+      outline: 0;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .form-group textarea { min-height: 120px; padding-top: 0.9rem; resize: vertical; }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(14, 111, 106, 0.12);
+      background: var(--white);
+    }
+
+    .btn-submit {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.1rem 1.4rem;
+      background: var(--gold-dark);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: background 0.3s ease, transform 0.3s var(--ease-out-expo);
+    }
+
+    .btn-submit:hover { background: var(--black); transform: translateY(-2px); }
+
+    .footer {
+      padding: 5rem;
+      color: var(--white);
+      background: #06171c;
+    }
+
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: end;
+    }
+
+    .footer h2 {
+      max-width: 760px;
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 6vw, 6rem);
+      line-height: 0.92;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .footer p { max-width: 620px; color: rgba(251, 255, 253, 0.66); line-height: 1.8; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: all 0.85s var(--ease-out-expo);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    .animate-on-scroll { animation-play-state: paused !important; }
+    .animate-on-scroll.animate { animation-play-state: running !important; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroImgReveal {
+      from { opacity: 0; scale: 1.22; }
+      to { opacity: 0.34; scale: 1.08; }
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes animationIn {
+      0% { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    @keyframes shimmer {
+      from { transform: translateX(-100%) skewX(-15deg); }
+      to { transform: translateX(200%) skewX(-15deg); }
+    }
+
+    @keyframes textSlide {
+      0% { transform: translateY(110%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes beam {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    @keyframes spinBeam {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes morph {
+      0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    }
+
+    @keyframes dash {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes grow {
+      from { transform: scaleX(0.15); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes hover-float-sec12 {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes spotlight-sec12 {
+      0% { opacity: 0.35; transform: scale(0.9); }
+      100% { opacity: 0.75; transform: scale(1.08); }
+    }
+
+    @keyframes pulse-sec12 {
+      70% { box-shadow: 0 0 0 10px rgba(143, 209, 199, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(143, 209, 199, 0); }
+    }
+
+    @keyframes cardStackCycle {
+      0%, 25% { transform: translateY(0) scale(1); z-index: 30; opacity: 1; filter: blur(0); }
+      33%, 58% { transform: translateY(-44px) scale(0.86); z-index: 10; opacity: 0.46; filter: blur(2px); }
+      66%, 91% { transform: translateY(-22px) scale(0.93); z-index: 20; opacity: 0.74; filter: blur(1px); }
+      100% { transform: translateY(0) scale(1); z-index: 30; opacity: 1; filter: blur(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-content { padding: 8rem 3rem 3rem; }
+      .hero-image { min-height: 680px; padding: 0 3rem 4rem; }
+      .section, .booking, .testimonials { padding: 5.5rem 3rem; }
+      .section-header, .services-header, .booking-inner { grid-template-columns: 1fr; }
+      .spec-grid, .services-grid, .component-grid, .motion-grid, .icon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-item:nth-child(n) { grid-column: auto; }
+    }
+
+    @media (max-width: 760px) {
+      .nav { padding: 1.15rem 1.25rem; }
+      .nav.scrolled { padding: 0.9rem 1.25rem; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-logo { font-size: 1.35rem; }
+      .hero-content { padding: 6.5rem 1.25rem 2rem; }
+      .hero-title { font-size: clamp(2.45rem, 14vw, 4.6rem); }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .hero-proof { grid-template-columns: 1fr; margin-top: 2.2rem; }
+      .hero-image { min-height: 620px; padding: 0 1.25rem 3rem; }
+      .showcase-card { min-height: 560px; }
+      .showcase-float { display: none; }
+      .section, .booking, .testimonials, .gallery, .footer { padding: 4rem 1.25rem; }
+      .spec-grid, .services-grid, .component-grid, .motion-grid, .icon-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .booking-image { height: 320px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .type-table, .color-table, .component-table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-progress" id="pageProgress"></div>
+  <div id="tooltip"></div>
+
+  <svg class="sr-only" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-spine" viewBox="0 0 24 24"><path d="M12 3c-1.8 1.3-2.2 2.8-1.3 4.3.7 1.2 2.4 1.8 3.1 3.2 1 2-.7 3.3-2.2 4.5-1.7 1.4-2.3 3.2-.7 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.4 6.8h4.7m-2.5 4.2h4.9m-6.6 4.4h4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.3 5.7a5 5 0 0 0-7.1 0L12 6.9l-1.2-1.2a5 5 0 1 0-7.1 7.1L12 21l8.3-8.2a5 5 0 0 0 0-7.1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7 3v3m10-3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.8 2.8 8.2 7 10 4.2-1.8 7-5.2 7-10V6l-7-3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-location" viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-11.2A7 7 0 1 0 5 9.8C5 15.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.7" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M7 4h3l1.4 4-2 1.2c1 2.3 2.8 4.1 5.1 5.1l1.2-2L20 14v3c0 1.1-.9 2-2 2C10.8 19 5 13.2 5 6c0-1.1.9-2 2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6-5.4-2.9-5.4 2.9 1-6-4.4-4.3 6.1-.9L12 3z" fill="currentColor"/></symbol>
+  </svg>
+
+  <nav class="nav" id="nav">
+    <a href="#top" class="nav-logo">REVIVE <span class="logo-ampersand">&amp;</span> CO.</a>
+    <ul class="nav-links">
+      <li><a href="#typography">Typography</a></li>
+      <li><a href="#colors">Colors</a></li>
+      <li><a href="#components">UI Components</a></li>
+      <li><a href="#motion">Motion</a></li>
+    </ul>
+    <a class="nav-cta" href="#booking">Review System</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open navigation" type="button"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#typography" onclick="closeMobileNav()">Typography</a>
+    <a href="#colors" onclick="closeMobileNav()">Colors</a>
+    <a href="#components" onclick="closeMobileNav()">Components</a>
+    <a href="#motion" onclick="closeMobileNav()">Motion</a>
+    <a href="#booking" onclick="closeMobileNav()">Booking</a>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <canvas id="fog-canvas-sec12" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="hero-tag-line"></span>
+          <span class="hero-tag-text">Small Business Website | Physical Therapy Clinic</span>
+        </div>
+        <h1 class="hero-title">
+          <span>CLINICAL</span>
+          <span class="title-stroke">MOTION</span>
+          <span class="title-gold">System.</span>
+        </h1>
+        <p class="hero-desc">
+          A new design system shaped from four visual references: the editorial structure of Blade & Co., the motion grammar of Gemini animations, the slider logic of Instagram Slides, and the technical micro UI from Gemini2.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#components"><span>Explore Components</span><svg width="16" height="16"><use href="#icon-arrow"></use></svg></a>
+          <a class="btn-outline" href="#typography">View Specs <svg width="16" height="16"><use href="#icon-arrow"></use></svg></a>
+        </div>
+        <div class="hero-proof">
+          <div><strong>3</strong><span>Final pages: Home, About, Contact</span></div>
+          <div><strong>AA</strong><span>Contrast intent for key text and CTAs</span></div>
+          <div><strong>12+</strong><span>Reusable classes from source files</span></div>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img alt="Clinic atmosphere visual derived from reference asset" src="barbershop-landing-51.aura.build/assets/photo-1621605815971-fbc98d6650_2ef33d15070f.avif">
+        <div class="hero-showcase" id="controller-wrapper-sec12">
+          <div class="showcase-card flashlight-card">
+            <div class="showcase-top">
+              <span class="status-pill"><span class="pulse-dot"></span> Accepting new patients</span>
+              <span class="status-pill">Design System v01</span>
+            </div>
+            <div class="body-scan">
+              <svg viewBox="0 0 260 340" role="img" aria-label="Animated physical therapy body map">
+                <path d="M130 32c22 0 40 18 40 40s-18 40-40 40-40-18-40-40 18-40 40-40z" fill="rgba(251,255,253,.92)" stroke="#8fd1c7" stroke-width="3"/>
+                <path class="draw-path" d="M130 115v142" fill="none" stroke="#8fd1c7" stroke-width="5" stroke-linecap="round"/>
+                <path class="draw-path" d="M92 151c25-12 51-12 76 0M86 198c31 13 57 13 88 0M101 246c21 11 37 11 58 0" fill="none" stroke="#79c8c0" stroke-width="4" stroke-linecap="round"/>
+                <path class="draw-path" d="M130 145c-28 19-49 40-64 63M130 145c28 19 49 40 64 63M130 255c-21 24-34 46-38 66M130 255c21 24 34 46 38 66" fill="none" stroke="#ef7d67" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="130" cy="151" r="9" fill="#ef7d67"/>
+                <circle cx="130" cy="198" r="8" fill="#8fd1c7"/>
+                <circle cx="130" cy="246" r="7" fill="#79c8c0"/>
+              </svg>
+            </div>
+            <div class="care-stack">
+              <div class="care-card">
+                <span class="care-icon"><svg width="24" height="24"><use href="#icon-spine"></use></svg></span>
+                <div><b>Evaluate</b><small>First-visit movement screen</small></div>
+                <span class="grow-bar"></span>
+              </div>
+              <div class="care-card">
+                <span class="care-icon"><svg width="24" height="24"><use href="#icon-heart"></use></svg></span>
+                <div><b>Treat</b><small>Hands-on care plan</small></div>
+                <span class="grow-bar"></span>
+              </div>
+              <div class="care-card">
+                <span class="care-icon"><svg width="24" height="24"><use href="#icon-shield"></use></svg></span>
+                <div><b>Recover</b><small>Strength and confidence</small></div>
+                <span class="grow-bar"></span>
+              </div>
+            </div>
+            <div class="showcase-float">
+              <strong>Hero capability demo</strong>
+              <span>Fog canvas, 3D tilt, glassmorphism, body-map line drawing, card stack, beam CTA, and scroll reveal.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-section">
+      <div class="marquee-track">
+        <div class="marquee-item"><span>Manual Therapy</span><span class="dot"></span></div>
+        <div class="marquee-item"><span>Sports Rehab</span><span class="dot"></span></div>
+        <div class="marquee-item"><span>Posture Care</span><span class="dot"></span></div>
+        <div class="marquee-item"><span>Same Week Booking</span><span class="dot"></span></div>
+        <div class="marquee-item"><span>Insurance Friendly</span><span class="dot"></span></div>
+        <div class="marquee-item"><span>Manual Therapy</span><span class="dot"></span></div>
+        <div class="marquee-item"><span>Sports Rehab</span><span class="dot"></span></div>
+        <div class="marquee-item"><span>Posture Care</span><span class="dot"></span></div>
+        <div class="marquee-item"><span>Same Week Booking</span><span class="dot"></span></div>
+        <div class="marquee-item"><span>Insurance Friendly</span><span class="dot"></span></div>
+      </div>
+    </section>
+
+    <section class="section light bg-grid" id="typography">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <div class="section-tag reveal"><span class="section-tag-line"></span><span class="section-tag-text">01 / Typography</span></div>
+            <h2 class="section-title reveal reveal-delay-1">Serious type with <span class="italic">editorial authority</span></h2>
+          </div>
+          <p class="section-copy reveal reveal-delay-2">The system keeps the barbershop's confident editorial contrast, but shifts the tone to medical clarity. Display is used sparingly for brand impact; Inter carries readability and accessibility.</p>
+        </div>
+
+        <div class="spec-grid">
+          <article class="spec-card reveal">
+            <span class="spec-meta">Font Families</span>
+            <h3>Primary display</h3>
+            <p><b>Bebas Neue</b> from local assets. Fallback: Impact, condensed sans. Used for hero, section headlines, metric numerals, and high-impact labels.</p>
+          </article>
+          <article class="spec-card reveal reveal-delay-1">
+            <span class="spec-meta">Font Families</span>
+            <h3>Primary body</h3>
+            <p><b>Inter</b> from local assets. Fallback: system UI. Used for nav, paragraphs, forms, cards, testimonials, and patient-facing content.</p>
+          </article>
+          <article class="spec-card reveal reveal-delay-2">
+            <span class="spec-meta">Font Loading</span>
+            <h3>Strategy</h3>
+            <p>Local CSS from <code>barbershop-landing-51.aura.build/assets/css2_13ddf91fdf43.css</code>, with <code>font-display: swap</code>. No CDN dependency.</p>
+          </article>
+        </div>
+
+        <div style="margin-top:2rem" class="reveal reveal-delay-2">
+          <table class="type-table">
+            <thead><tr><th>Role</th><th>Family</th><th>Weight</th><th>Size</th><th>Line</th><th>Tracking</th><th>Transform</th><th>Sample</th></tr></thead>
+            <tbody>
+              <tr><td>h1</td><td>Bebas Neue</td><td>400</td><td>clamp(3.5rem, 7vw, 7.2rem)</td><td>0.92</td><td>0.04em</td><td>uppercase</td><td class="type-sample-h1">Move Better</td></tr>
+              <tr><td>h2</td><td>Bebas Neue</td><td>400</td><td>clamp(2.7rem, 5vw, 5.4rem)</td><td>0.95</td><td>0.05em</td><td>uppercase</td><td class="type-sample-h2">Clinical Motion</td></tr>
+              <tr><td>h3</td><td>Inter</td><td>700</td><td>1.3rem</td><td>1.22</td><td>0</td><td>none</td><td><b>Back and Neck Pain</b></td></tr>
+              <tr><td>h4</td><td>Inter</td><td>700</td><td>1.05rem</td><td>1.3</td><td>0</td><td>none</td><td><b>Component Spec</b></td></tr>
+              <tr><td>h5</td><td>Inter</td><td>800</td><td>0.86rem</td><td>1.35</td><td>0.08em</td><td>uppercase</td><td><b>Trust Badge</b></td></tr>
+              <tr><td>h6</td><td>Inter</td><td>900</td><td>0.72rem</td><td>1.35</td><td>0.16em</td><td>uppercase</td><td><b>Micro Label</b></td></tr>
+              <tr><td>body-lg</td><td>Inter</td><td>400</td><td>1.05rem</td><td>1.85</td><td>0</td><td>none</td><td>Clear copy for patient reassurance and value props.</td></tr>
+              <tr><td>body</td><td>Inter</td><td>400</td><td>0.98rem</td><td>1.75</td><td>0</td><td>none</td><td>Readable service descriptions and page copy.</td></tr>
+              <tr><td>body-sm</td><td>Inter</td><td>400</td><td>0.86rem</td><td>1.65</td><td>0</td><td>none</td><td>Used in cards, notes, and compact UI.</td></tr>
+              <tr><td>caption</td><td>Inter</td><td>600</td><td>0.78rem</td><td>1.5</td><td>0.02em</td><td>none</td><td>Support text and form helper copy.</td></tr>
+              <tr><td>label</td><td>Inter / Mono</td><td>900</td><td>0.62rem</td><td>1.35</td><td>0.16em</td><td>uppercase</td><td>SECTION TAG TEXT</td></tr>
+              <tr><td>helper</td><td>Inter</td><td>400</td><td>0.78rem</td><td>1.55</td><td>0</td><td>none</td><td>Insurance, phone, and booking details.</td></tr>
+              <tr><td>accent</td><td>Playfair Display</td><td>400 italic</td><td>0.66em to 2rem</td><td>1</td><td>0</td><td>none</td><td class="type-sample-serif">Recovery</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="colors">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <div class="section-tag reveal"><span class="section-tag-line"></span><span class="section-tag-text">02 / Color System</span></div>
+            <h2 class="section-title reveal reveal-delay-1">Clean trust, with <span class="italic">controlled warmth</span></h2>
+          </div>
+          <p class="section-copy reveal reveal-delay-2">This is not a one-hue medical palette. It uses deep clinical teal, mint surfaces, coral conversion energy, amber proof cues, and neutral ink. Every role has contextual rules.</p>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <table class="color-table">
+            <thead><tr><th>Token</th><th>Color</th><th>HEX</th><th>RGB</th><th>HSL</th><th>Opacity Variants</th><th>Gradient Role</th><th>Semantic Role</th><th>Usage Rules</th><th>Contrast Intent</th></tr></thead>
+            <tbody>
+              <tr><td>clinical-ink</td><td><div class="color-chip" style="--chip:#071c22"></div></td><td>#071C22</td><td>7,28,34</td><td>193,66%,8%</td><td>90, 72, 42, 14%</td><td>Hero base, dark sections</td><td>neutral / background</td><td>Primary dark background, high emphasis text on light, disabled at 30%</td><td>AAA with white</td></tr>
+              <tr><td>trust-teal</td><td><div class="color-chip" style="--chip:#0e6f6a"></div></td><td>#0E6F6A</td><td>14,111,106</td><td>177,78%,25%</td><td>80, 42, 18, 10%</td><td>Primary CTA, glow, border</td><td>primary</td><td>Buttons, links, icons, active state, focus ring</td><td>AA on white for larger text; use dark teal for body</td></tr>
+              <tr><td>recovery-aqua</td><td><div class="color-chip" style="--chip:#79c8c0"></div></td><td>#79C8C0</td><td>121,200,192</td><td>174,42%,63%</td><td>65, 34, 18, 8%</td><td>Hero glow, data lines</td><td>secondary / decorative</td><td>Highlights, body scan lines, hover borders, animated fog</td><td>Decorative; not for small text alone</td></tr>
+              <tr><td>clinic-mint</td><td><div class="color-chip" style="--chip:#e5f7f3"></div></td><td>#E5F7F3</td><td>229,247,243</td><td>167,53%,93%</td><td>92, 72, 50%</td><td>Light surfaces</td><td>neutral / background</td><td>Section backgrounds, table headers, cards</td><td>AAA with ink</td></tr>
+              <tr><td>coral-action</td><td><div class="color-chip" style="--chip:#ef7d67"></div></td><td>#EF7D67</td><td>239,125,103</td><td>10,81%,67%</td><td>70, 34, 16%</td><td>CTA beam, decorative heat</td><td>accent / conversion</td><td>Urgent CTAs, active hero accents, hover sparkle</td><td>Use with dark text or white only at large CTA sizes</td></tr>
+              <tr><td>review-amber</td><td><div class="color-chip" style="--chip:#d5b76f"></div></td><td>#D5B76F</td><td>213,183,111</td><td>42,55%,64%</td><td>80, 40, 18%</td><td>Stars, proof</td><td>feedback / decorative</td><td>Ratings, testimonials, gentle notice states</td><td>Decorative; avoid body text</td></tr>
+              <tr><td>surface-white</td><td><div class="color-chip" style="--chip:#fbfffd"></div></td><td>#FBFFFD</td><td>251,255,253</td><td>150,100%,99%</td><td>88, 72, 48%</td><td>Glass panels</td><td>neutral / surface</td><td>Cards, forms, modals, light overlays</td><td>AAA with ink</td></tr>
+              <tr><td>muted-gray</td><td><div class="color-chip" style="--chip:#6d8589"></div></td><td>#6D8589</td><td>109,133,137</td><td>189,11%,48%</td><td>80, 56, 32%</td><td>None</td><td>neutral / text</td><td>Secondary text, helper copy, placeholders</td><td>AA on white for body-sized copy</td></tr>
+              <tr><td>success</td><td><div class="color-chip" style="--chip:#1b8f64"></div></td><td>#1B8F64</td><td>27,143,100</td><td>158,68%,33%</td><td>80, 24, 10%</td><td>Status dot</td><td>feedback</td><td>Open clinic, confirmed appointment, accepted insurance</td><td>AA on white if darkened</td></tr>
+              <tr><td>danger</td><td><div class="color-chip" style="--chip:#c84d42"></div></td><td>#C84D42</td><td>200,77,66</td><td>5,55%,52%</td><td>80, 24, 10%</td><td>Error edge</td><td>feedback</td><td>Form errors, unavailable dates, alert states</td><td>AA on white for labels</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="components">
+      <div class="section-inner">
+        <div class="services-header">
+          <div>
+            <div class="section-tag reveal"><span class="section-tag-line"></span><span class="section-tag-text">03 / UI Components</span></div>
+            <h2 class="section-title reveal reveal-delay-1">Components with <span class="italic">movement built in</span></h2>
+          </div>
+          <div class="services-header-right reveal reveal-delay-2">
+            <p>Buttons, inputs, cards, navbars, sections, modals, badges, and tooltips are specified as product-ready components, with animation hooks inherited from the reference files.</p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <svg class="service-arrow" width="22" height="22"><use href="#icon-arrow"></use></svg>
+            <div class="service-icon"><svg width="28" height="28"><use href="#icon-spine"></use></svg></div>
+            <h3 class="service-name">Cards</h3>
+            <p class="service-desc">Use service-card and flashlight-card behavior for treatment categories, therapist bios, outcomes, and contact details.</p>
+            <div class="service-price-row"><span class="service-price">8px</span><span class="service-duration">radius max</span></div>
+          </article>
+          <article class="service-card reveal reveal-delay-1">
+            <svg class="service-arrow" width="22" height="22"><use href="#icon-arrow"></use></svg>
+            <div class="service-icon"><svg width="28" height="28"><use href="#icon-calendar"></use></svg></div>
+            <h3 class="service-name">Buttons</h3>
+            <p class="service-desc">Primary, outline, submit, and beam variants. Hover states use shimmer, translate, and glow without breaking the clinical tone.</p>
+            <div class="service-price-row"><span class="service-price">46px</span><span class="service-duration">min height</span></div>
+          </article>
+          <article class="service-card reveal reveal-delay-2">
+            <svg class="service-arrow" width="22" height="22"><use href="#icon-arrow"></use></svg>
+            <div class="service-icon"><svg width="28" height="28"><use href="#icon-shield"></use></svg></div>
+            <h3 class="service-name">Forms</h3>
+            <p class="service-desc">Inputs prioritize labels, focus rings, clear affordance, and low-friction appointment requests for new patients.</p>
+            <div class="service-price-row"><span class="service-price">AA</span><span class="service-duration">contrast target</span></div>
+          </article>
+        </div>
+
+        <div style="margin-top:2rem" class="component-grid">
+          <article class="component-card flashlight-card reveal">
+            <span class="spec-meta">Buttons</span>
+            <h3>Primary / outline / submit / beam</h3>
+            <p>Classes: <code>.btn-primary</code>, <code>.btn-outline</code>, <code>.btn-submit</code>, <code>.animate-beam</code>. States: default, hover shimmer, active translate, disabled opacity 0.42.</p>
+            <div class="component-demo">
+              <a class="btn-primary" href="#"><span>Book Visit</span><svg width="14" height="14"><use href="#icon-arrow"></use></svg></a>
+              <a class="btn-outline" style="color:var(--teal)" href="#">Learn More <svg width="14" height="14"><use href="#icon-arrow"></use></svg></a>
+            </div>
+          </article>
+          <article class="component-card flashlight-card reveal reveal-delay-1">
+            <span class="spec-meta">Inputs</span>
+            <h3>Appointment form fields</h3>
+            <p>48-50px touch target, visible label, helper text below if needed, teal focus ring, danger border for errors.</p>
+            <div class="component-demo"><input class="input-demo" placeholder="Preferred appointment time"></div>
+          </article>
+          <article class="component-card flashlight-card reveal reveal-delay-2">
+            <span class="spec-meta">Navbar</span>
+            <h3>Fixed conversion nav</h3>
+            <p>Classes: <code>.nav</code>, <code>.nav.scrolled</code>, <code>.nav-links</code>, <code>.nav-cta</code>, <code>.nav-hamburger</code>, <code>.mobile-nav</code>.</p>
+            <div class="component-demo"><span class="badge"><span class="pulse-dot"></span> Sticky + blur</span></div>
+          </article>
+          <article class="component-card flashlight-card reveal">
+            <span class="spec-meta">Sections</span>
+            <h3>Light, dark, grid, gallery</h3>
+            <p>Each section supports background grid, animated reveal, editorial tags, large display heading, and split copy layout.</p>
+            <div class="component-demo"><span class="badge">.section.light</span><span class="badge">.section.dark</span></div>
+          </article>
+          <article class="component-card flashlight-card reveal reveal-delay-1">
+            <span class="spec-meta">Modals</span>
+            <h3>Booking confirmation</h3>
+            <p>Glass panel over duotone image or mint grid. Animate with <code>animationIn</code>, trap focus in production, and expose close button.</p>
+            <div class="modal-demo"><div class="modal-window"><b>Request received</b><p style="margin-top:.35rem">We will call within one business day.</p></div></div>
+          </article>
+          <article class="component-card flashlight-card reveal reveal-delay-2">
+            <span class="spec-meta">Badges + Tooltips</span>
+            <h3>Status and micro help</h3>
+            <p>Badges use mono uppercase. Tooltip uses <code>.tooltip-box</code> from Gemini2 with elastic scale on hover.</p>
+            <div class="component-demo">
+              <span class="badge">Insurance friendly</span>
+              <span class="tooltip-trigger">?<span class="tooltip-box">Used for small explanations beside form fields and icons.</span></span>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top:2rem" class="reveal">
+          <table class="component-table">
+            <thead><tr><th>Component</th><th>Spec</th><th>Animation</th><th>States</th><th>Usage</th></tr></thead>
+            <tbody>
+              <tr><td>Buttons</td><td>Height 46-54px, uppercase 0.18-0.24em, high contrast, icon on right.</td><td><code>shimmer</code>, <code>spinBeam</code>, hover translate.</td><td>Default, hover, active, disabled, loading.</td><td>Hero CTA, booking, contact, service next step.</td></tr>
+              <tr><td>Inputs</td><td>50px field height, persistent label, no placeholder-only forms.</td><td>Focus ring transition.</td><td>Focus, error, success, disabled.</td><td>Appointment form and contact page.</td></tr>
+              <tr><td>Cards</td><td>8px radius, 1px border, glass or white surface, clear hierarchy.</td><td><code>flashlight-card</code>, reveal, icon scale.</td><td>Default, hover, selected, disabled.</td><td>Services, therapists, testimonials, insurance.</td></tr>
+              <tr><td>Navbars</td><td>Fixed top, transparent on hero, blurred when scrolled.</td><td>Scroll transition, underline hover.</td><td>Top, scrolled, mobile overlay.</td><td>All 3 pages.</td></tr>
+              <tr><td>Sections</td><td>7rem desktop padding, mobile 4rem, tag + title + copy.</td><td>Reveal and background motion.</td><td>Light, dark, gallery, booking.</td><td>Page structure.</td></tr>
+              <tr><td>Modals</td><td>Glass foreground, dark image/surface overlay, close affordance.</td><td><code>animationIn</code>, blur lift.</td><td>Open, closing, success, error.</td><td>Booking success, insurance info.</td></tr>
+              <tr><td>Badges</td><td>Mono uppercase, compact, icon optional.</td><td>Pulse dot for live statuses.</td><td>Neutral, success, active, disabled.</td><td>Open now, licensed, insurance.</td></tr>
+              <tr><td>Tooltips</td><td>Dark surface, 180px max, short helper copy.</td><td><code>tooltip-box</code> elastic reveal.</td><td>Hover/focus, hidden.</td><td>Form help and icon labels.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <div class="gallery-header">
+        <div class="section-tag reveal" style="justify-content:center"><span class="section-tag-line"></span><span class="section-tag-text">04 / Backgrounds and Image Treatment</span><span class="section-tag-line"></span></div>
+        <h2 class="section-title reveal reveal-delay-1">Reference assets, <span class="italic">clinic-grade finish</span></h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal"><img alt="Reference asset treated as clinic visual texture" src="barbershop-landing-51.aura.build/assets/photo-1503951914875-452162b0f3_6a26d7b8dbf9.avif"><div class="gallery-overlay"><div class="gallery-overlay-text">Duotone Interior Texture</div></div></div>
+        <div class="gallery-item reveal reveal-delay-1"><img alt="Reference asset treated as therapy detail" src="barbershop-landing-51.aura.build/assets/photo-1633681926022-84c23e8cb2_d17fc64bbeff.avif"><div class="gallery-overlay"><div class="gallery-overlay-text">Care Room Depth</div></div></div>
+        <div class="gallery-item reveal reveal-delay-2"><img alt="Reference asset treated as service closeup" src="barbershop-landing-51.aura.build/assets/photo-1570172619644-dfd03ed5d8_53294f066c06.avif"><div class="gallery-overlay"><div class="gallery-overlay-text">Hands-on Detail</div></div></div>
+        <div class="gallery-item reveal"><img alt="Reference asset treated as team image" src="barbershop-landing-51.aura.build/assets/photo-1557862921-37829c790f19_09279be69e29.jpg"><div class="gallery-overlay"><div class="gallery-overlay-text">Team Portrait Treatment</div></div></div>
+        <div class="gallery-item reveal reveal-delay-1"><img alt="Reference asset treated as environmental photo" src="barbershop-landing-51.aura.build/assets/photo-1600180758890-6b94519a8b_04e812884c97.jpg"><div class="gallery-overlay"><div class="gallery-overlay-text">Local Business Premium Feel</div></div></div>
+      </div>
+    </section>
+
+    <section class="section dark" id="icons">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <div class="section-tag reveal"><span class="section-tag-line"></span><span class="section-tag-text">05 / Icons</span></div>
+            <h2 class="section-title reveal reveal-delay-1">Line icons with <span class="italic">medical restraint</span></h2>
+          </div>
+          <p class="section-copy reveal reveal-delay-2">Icons use inline SVG symbols for performance. Stroke is 1.7px, rounded caps, 24px viewbox, and color inherits from the component state.</p>
+        </div>
+
+        <div class="icon-grid">
+          <article class="icon-card reveal"><div class="service-icon"><svg width="30" height="30"><use href="#icon-spine"></use></svg></div><h3>Spine</h3><p>Back pain, posture, movement assessment.</p></article>
+          <article class="icon-card reveal reveal-delay-1"><div class="service-icon"><svg width="30" height="30"><use href="#icon-heart"></use></svg></div><h3>Care</h3><p>Patient-first, warm service moments.</p></article>
+          <article class="icon-card reveal reveal-delay-2"><div class="service-icon"><svg width="30" height="30"><use href="#icon-calendar"></use></svg></div><h3>Booking</h3><p>Appointment and schedule interactions.</p></article>
+          <article class="icon-card reveal"><div class="service-icon"><svg width="30" height="30"><use href="#icon-shield"></use></svg></div><h3>Trust</h3><p>Credentials, insurance, safe care.</p></article>
+          <article class="icon-card reveal reveal-delay-1"><div class="service-icon"><svg width="30" height="30"><use href="#icon-location"></use></svg></div><h3>Location</h3><p>Clinic map and local presence.</p></article>
+          <article class="icon-card reveal reveal-delay-2"><div class="service-icon"><svg width="30" height="30"><use href="#icon-phone"></use></svg></div><h3>Contact</h3><p>Phone CTA and urgent contact.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="motion">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <div class="section-tag reveal"><span class="section-tag-line"></span><span class="section-tag-text">06 / Animations</span></div>
+            <h2 class="section-title reveal reveal-delay-1">Motion language from <span class="italic">all four files</span></h2>
+          </div>
+          <p class="section-copy reveal reveal-delay-2">Every fold repeats background motion, transition motion, and component motion. The system includes reveal, fog, beam, shimmer, text clip, card stack, draw path, grow bars, morph, float, pulse, and slider navigation.</p>
+        </div>
+
+        <div class="motion-grid">
+          <article class="motion-card reveal"><div class="motion-stage"><div class="animate-beam">Beam CTA</div></div><h3>Beam</h3><p><code>@keyframes beam</code> from Instagram Slides. Used on CTA shimmer and attention moments.</p></article>
+          <article class="motion-card reveal reveal-delay-1"><div class="motion-stage"><div class="text-clip-anim"><span>Heal</span></div></div><h3>Text Clip</h3><p><code>.text-clip-anim span</code> from Gemini. Used for strong headings and page intro moments.</p></article>
+          <article class="motion-card reveal reveal-delay-2"><div class="motion-stage"><div class="bars"><i style="--h:82px"></i><i style="--h:108px"></i><i style="--h:66px"></i><i style="--h:96px"></i></div></div><h3>Grow Bars</h3><p><code>.grow-bar</code> and chart growth from Gemini2. Used for rehab milestones and stats.</p></article>
+        </div>
+
+        <div style="margin-top:1rem" id="slider" class="hide-scrollbar reveal reveal-delay-2">
+          <div class="slide-container bg-grid-pattern"><span class="spec-meta">Slide 01</span><h3>Hero Reveal</h3><p>Fade up, blur, grid, and local image treatment.</p></div>
+          <div class="slide-container bg-grid-pattern"><span class="spec-meta">Slide 02</span><h3>Flashlight</h3><p>Pointer-aware card glow and micro feedback.</p></div>
+          <div class="slide-container bg-grid-pattern"><span class="spec-meta">Slide 03</span><h3>Card Stack</h3><p>Care plan sequence inspired by Instagram Slides.</p></div>
+          <div class="slide-container bg-grid-pattern"><span class="spec-meta">Slide 04</span><h3>Booking CTA</h3><p>Final conversion moment for the 3-page site.</p></div>
+        </div>
+        <div id="pagination-dots" class="pagination-dots" aria-label="Slider pagination">
+          <button class="active" type="button" aria-label="Slide 1"></button>
+          <button type="button" aria-label="Slide 2"></button>
+          <button type="button" aria-label="Slide 3"></button>
+          <button type="button" aria-label="Slide 4"></button>
+        </div>
+
+        <div style="margin-top:2rem" class="reveal">
+          <table class="component-table">
+            <thead><tr><th>Name</th><th>Reference</th><th>Class / JS hook</th><th>Duration</th><th>Usage</th></tr></thead>
+            <tbody>
+              <tr><td>Hero fade up</td><td>barbershop</td><td><code>fadeUp</code>, <code>.hero-title span</code></td><td>0.8-1s</td><td>First fold entry, headings, copy blocks.</td></tr>
+              <tr><td>Reveal on scroll</td><td>barbershop</td><td><code>.reveal</code>, <code>revealObserver</code></td><td>0.85s</td><td>All content sections.</td></tr>
+              <tr><td>Animate on scroll</td><td>Gemini / Instagram</td><td><code>.animate-on-scroll</code>, <code>initInViewAnimations</code></td><td>varies</td><td>Motion demo panels and sliders.</td></tr>
+              <tr><td>Fog canvas</td><td>Gemini2</td><td><code>#fog-canvas-sec12</code></td><td>continuous</td><td>Hero atmosphere and premium background motion.</td></tr>
+              <tr><td>Flashlight card</td><td>Gemini</td><td><code>.flashlight-card</code>, pointermove CSS vars</td><td>0.45s</td><td>Cards, components, service blocks.</td></tr>
+              <tr><td>Card stack</td><td>Instagram</td><td><code>cardStackCycle</code>, <code>.slide-container</code></td><td>12s</td><td>Care plan, process, page previews.</td></tr>
+              <tr><td>Draw path</td><td>Gemini2</td><td><code>.draw-path</code>, <code>@keyframes dash</code></td><td>2s</td><td>Body-map line art and clinical diagrams.</td></tr>
+              <tr><td>Marquee</td><td>barbershop / Gemini</td><td><code>.marquee-section</code>, <code>.marquee-track</code></td><td>34s</td><td>Service vocabulary, insurance, social proof.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="testimonial-bg-text">TRUST</div>
+      <div class="testimonial-slider">
+        <div class="section-tag reveal" style="justify-content:center"><span class="section-tag-line"></span><span class="section-tag-text">07 / Social Proof Component</span><span class="section-tag-line"></span></div>
+        <div class="testimonial-item active">
+          <div class="testimonial-stars"><svg width="18" height="18"><use href="#icon-star"></use></svg><svg width="18" height="18"><use href="#icon-star"></use></svg><svg width="18" height="18"><use href="#icon-star"></use></svg><svg width="18" height="18"><use href="#icon-star"></use></svg><svg width="18" height="18"><use href="#icon-star"></use></svg></div>
+          <p class="testimonial-quote">"The DS should make the clinic feel precise, premium, and safe before the visitor reads a full paragraph."</p>
+          <div class="testimonial-author-name">PATIENT TRUST PATTERN</div>
+          <div class="testimonial-author-title">For Home and About pages</div>
+        </div>
+        <div class="testimonial-item">
+          <div class="testimonial-stars"><svg width="18" height="18"><use href="#icon-star"></use></svg><svg width="18" height="18"><use href="#icon-star"></use></svg><svg width="18" height="18"><use href="#icon-star"></use></svg><svg width="18" height="18"><use href="#icon-star"></use></svg><svg width="18" height="18"><use href="#icon-star"></use></svg></div>
+          <p class="testimonial-quote">"Every section needs one clear next action: book, call, view services, or get directions."</p>
+          <div class="testimonial-author-name">CONVERSION RHYTHM</div>
+          <div class="testimonial-author-title">For service and contact flows</div>
+        </div>
+        <div class="testimonial-item">
+          <div class="testimonial-stars"><svg width="18" height="18"><use href="#icon-star"></use></svg><svg width="18" height="18"><use href="#icon-star"></use></svg><svg width="18" height="18"><use href="#icon-star"></use></svg><svg width="18" height="18"><use href="#icon-star"></use></svg><svg width="18" height="18"><use href="#icon-star"></use></svg></div>
+          <p class="testimonial-quote">"Animations are premium but calm: no chaos, no gimmick, just guided confidence."</p>
+          <div class="testimonial-author-name">MOTION PRINCIPLE</div>
+          <div class="testimonial-author-title">For all three pages</div>
+        </div>
+        <div class="testimonial-nav" id="testimonialNav">
+          <button class="testimonial-dot active" data-index="0" type="button" aria-label="Testimonial 1"></button>
+          <button class="testimonial-dot" data-index="1" type="button" aria-label="Testimonial 2"></button>
+          <button class="testimonial-dot" data-index="2" type="button" aria-label="Testimonial 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="booking-inner">
+        <div class="booking-image reveal">
+          <img alt="Booking visual treatment from reference asset" src="barbershop-landing-51.aura.build/assets/photo-1633681926022-84c23e8cb2_e6bc846c0450.avif">
+        </div>
+        <div class="booking-form-wrapper">
+          <div class="section-tag reveal"><span class="section-tag-line"></span><span class="section-tag-text">08 / Contact Form Pattern</span></div>
+          <h2 class="section-title reveal reveal-delay-1">REQUEST AN <span class="italic">Appointment</span></h2>
+          <form class="booking-form reveal reveal-delay-2" onsubmit="event.preventDefault();">
+            <div class="form-row">
+              <div class="form-group"><label for="firstName">First Name</label><input id="firstName" placeholder="Jordan" type="text"></div>
+              <div class="form-group"><label for="lastName">Last Name</label><input id="lastName" placeholder="Miller" type="text"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="email">Email</label><input id="email" placeholder="jordan@email.com" type="email"></div>
+              <div class="form-group"><label for="phone">Phone</label><input id="phone" placeholder="+1 (555) 000-0000" type="tel"></div>
+            </div>
+            <div class="form-group"><label for="service">Select Service</label><select id="service"><option>Initial Evaluation</option><option>Back and Neck Pain</option><option>Sports Rehabilitation</option><option>Post-Surgery Care</option></select></div>
+            <div class="form-row">
+              <div class="form-group"><label for="date">Date</label><input id="date" type="date"></div>
+              <div class="form-group"><label for="time">Time</label><input id="time" type="time"></div>
+            </div>
+            <div class="form-group"><label for="message">Helper Text / Notes</label><textarea id="message" placeholder="Tell us what brings you in."></textarea></div>
+            <button class="btn-submit" type="submit"><span>Confirm Request</span><svg width="16" height="16"><use href="#icon-arrow"></use></svg></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="section-tag"><span class="section-tag-line"></span><span class="section-tag-text">Final DS Ready</span></div>
+        <h2>Designed for review before page production.</h2>
+        <p>This refined design system is intentionally based on the barbershop landing page structure, while borrowing motion, backgrounds, microinteractions, sliders, tooltips, and chart-style animations from the other three references.</p>
+      </div>
+      <a class="btn-primary" href="#top"><span>Back to top</span><svg width="16" height="16"><use href="#icon-arrow"></use></svg></a>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById("nav");
+    const progress = document.getElementById("pageProgress");
+    const hamburger = document.getElementById("hamburger");
+    const mobileNav = document.getElementById("mobileNav");
+
+    function handleScroll() {
+      const currentScroll = window.scrollY;
+      nav.classList.toggle("scrolled", currentScroll > 80);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? currentScroll / max * 100 : 0) + "%";
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      mobileNav.classList.toggle("active");
+      document.body.style.overflow = mobileNav.classList.contains("active") ? "hidden" : "";
+    });
+
+    function closeMobileNav() {
+      hamburger.classList.remove("active");
+      mobileNav.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    window.closeMobileNav = closeMobileNav;
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function (event) {
+        const target = document.querySelector(this.getAttribute("href"));
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    (function () {
+      const once = true;
+      if (!window.__inViewIO) {
+        window.__inViewIO = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("animate");
+              if (once) window.__inViewIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+      }
+      window.initInViewAnimations = function (selector = ".animate-on-scroll") {
+        document.querySelectorAll(selector).forEach((el) => window.__inViewIO.observe(el));
+      };
+      document.addEventListener("DOMContentLoaded", () => initInViewAnimations());
+    })();
+
+    document.querySelectorAll(".flashlight-card, .service-card, .component-card").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mouse-x", event.clientX - rect.left + "px");
+        card.style.setProperty("--mouse-y", event.clientY - rect.top + "px");
+      });
+    });
+
+    const heroImg = document.querySelector(".hero-image img");
+    window.addEventListener("scroll", () => {
+      const scrolled = window.scrollY;
+      if (heroImg && scrolled < window.innerHeight) {
+        heroImg.style.transform = "translateY(" + scrolled * 0.12 + "px)";
+      }
+    }, { passive: true });
+
+    const wrapper = document.getElementById("controller-wrapper-sec12");
+    if (wrapper) {
+      document.addEventListener("mousemove", (event) => {
+        if (window.innerWidth < 1024) return;
+        const x = (window.innerWidth / 2 - event.pageX) / 42;
+        const y = (window.innerHeight / 2 - event.pageY) / 42;
+        wrapper.style.transform = "rotateY(" + x + "deg) rotateX(" + y + "deg)";
+      });
+      document.addEventListener("mouseleave", () => {
+        wrapper.style.transform = "rotateY(0deg) rotateX(0deg)";
+      });
+    }
+
+    const testimonialItems = document.querySelectorAll(".testimonial-item");
+    const testimonialDots = document.querySelectorAll(".testimonial-dot");
+    let currentTestimonial = 0;
+    let testimonialInterval;
+
+    function showTestimonial(index) {
+      testimonialItems.forEach((item) => item.classList.remove("active"));
+      testimonialDots.forEach((dot) => dot.classList.remove("active"));
+      testimonialItems[index].classList.add("active");
+      testimonialDots[index].classList.add("active");
+      currentTestimonial = index;
+    }
+
+    testimonialDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        showTestimonial(parseInt(dot.dataset.index, 10));
+        clearInterval(testimonialInterval);
+        startTestimonialAutoplay();
+      });
+    });
+
+    function startTestimonialAutoplay() {
+      testimonialInterval = setInterval(() => {
+        showTestimonial((currentTestimonial + 1) % testimonialItems.length);
+      }, 5000);
+    }
+    startTestimonialAutoplay();
+
+    const slider = document.getElementById("slider");
+    const sliderSlides = slider ? slider.querySelectorAll(".slide-container") : [];
+    const paginationDots = document.querySelectorAll("#pagination-dots button");
+
+    if (slider && sliderSlides.length) {
+      const slideObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = Array.from(sliderSlides).indexOf(entry.target);
+            paginationDots.forEach((dot) => dot.classList.remove("active"));
+            if (paginationDots[index]) paginationDots[index].classList.add("active");
+          }
+        });
+      }, { root: slider, threshold: 0.6 });
+      sliderSlides.forEach((slide) => slideObserver.observe(slide));
+      paginationDots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+          sliderSlides[index].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        });
+      });
+    }
+
+    const canvas = document.getElementById("fog-canvas-sec12");
+    if (canvas) {
+      const ctx = canvas.getContext("2d");
+      let width;
+      let height;
+      const blobs = [
+        { x: 0, y: 0, r: 0, vx: 0.22, vy: 0.16, color: "rgba(143, 209, 199, 0.07)" },
+        { x: 0, y: 0, r: 0, vx: -0.18, vy: 0.22, color: "rgba(239, 125, 103, 0.045)" },
+        { x: 0, y: 0, r: 0, vx: 0.14, vy: -0.2, color: "rgba(255, 255, 255, 0.035)" }
+      ];
+      function resizeFog() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        blobs.forEach((blob) => {
+          blob.x = Math.random() * width;
+          blob.y = Math.random() * height;
+          blob.r = Math.min(width, height) * 0.52;
+        });
+      }
+      window.addEventListener("resize", resizeFog);
+      resizeFog();
+      function animateFog() {
+        ctx.clearRect(0, 0, width, height);
+        blobs.forEach((blob) => {
+          blob.x += blob.vx;
+          blob.y += blob.vy;
+          if (blob.x < -blob.r || blob.x > width + blob.r) blob.vx *= -1;
+          if (blob.y < -blob.r || blob.y > height + blob.r) blob.vy *= -1;
+          const gradient = ctx.createRadialGradient(blob.x, blob.y, 0, blob.x, blob.y, blob.r);
+          gradient.addColorStop(0, blob.color);
+          gradient.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = gradient;
+          ctx.beginPath();
+          ctx.arc(blob.x, blob.y, blob.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(animateFog);
+      }
+      animateFog();
+    }
+
+    const tooltip = document.getElementById("tooltip");
+    document.querySelectorAll("[data-tooltip]").forEach((item) => {
+      item.addEventListener("mouseenter", (event) => {
+        tooltip.textContent = item.dataset.tooltip;
+        tooltip.style.opacity = "1";
+        tooltip.style.left = event.clientX + "px";
+        tooltip.style.top = event.clientY + "px";
+      });
+      item.addEventListener("mousemove", (event) => {
+        tooltip.style.left = event.clientX + "px";
+        tooltip.style.top = event.clientY + "px";
+      });
+      item.addEventListener("mouseleave", () => {
+        tooltip.style.opacity = "0";
+      });
+    });
+  </script>
+</body>
+</html>
