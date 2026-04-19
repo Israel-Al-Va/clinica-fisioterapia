@@ -265,21 +265,52 @@
     .mobile-nav a:hover { color: var(--gold); }
 
     .hero {
-      min-height: 92svh;
-      display: grid;
-      grid-template-columns: 1.02fr 0.98fr;
+      min-height: 340vh;
+      display: block;
       position: relative;
-      overflow: hidden;
+      overflow: visible;
       background:
         radial-gradient(circle at 76% 26%, rgba(121, 200, 192, 0.32), transparent 25rem),
         radial-gradient(circle at 20% 84%, rgba(239, 125, 103, 0.17), transparent 21rem),
         linear-gradient(120deg, rgba(7, 28, 34, 0.98) 0%, rgba(7, 28, 34, 0.96) 48%, rgba(7, 28, 34, 0.78) 100%);
     }
 
-    .hero::before {
+    .hero-sticky {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100svh;
+      z-index: 2;
+      overflow: hidden;
+      isolation: isolate;
+      contain: layout paint style;
+      background: var(--black);
+      transform: translateZ(0);
+    }
+
+    .hero.is-pinned .hero-sticky {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: auto;
+    }
+
+    .hero.is-after .hero-sticky {
+      position: absolute;
+      top: auto;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+
+    .hero-sticky::before {
       content: "";
       position: absolute;
       inset: 0;
+      display: block;
+      z-index: 2;
       pointer-events: none;
       background:
         linear-gradient(90deg, rgba(143, 209, 199, 0.08) 1px, transparent 1px),
@@ -288,9 +319,11 @@
       mask-image: radial-gradient(circle at 55% 45%, black, transparent 78%);
     }
 
-    .hero::after {
+    .hero-sticky::after {
       content: "PHYSICAL";
       position: absolute;
+      display: block;
+      z-index: 1;
       right: -0.05em;
       bottom: -0.25em;
       font-family: var(--display);
@@ -305,22 +338,27 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
+      display: block;
+      z-index: 1;
       opacity: 0.62;
       pointer-events: none;
     }
 
-    .hero-bg-video {
+    .hero-frame-canvas {
       position: absolute;
       inset: 0;
       z-index: 0;
       width: 100%;
       height: 100%;
+      display: block;
       object-fit: cover;
       opacity: 0.34;
       filter: saturate(0.82) hue-rotate(120deg) contrast(1.08);
       animation: heroImgReveal 1.8s var(--ease-out-expo) 0.25s forwards;
+      backface-visibility: hidden;
       pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      will-change: opacity, transform;
     }
 
     .hero-content {
@@ -329,7 +367,13 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      width: min(860px, 100%);
+      min-height: 100svh;
       padding: 7.4rem 5rem 4.2rem;
+      opacity: var(--hero-copy-opacity, 1);
+      transform: translate3d(0, var(--hero-copy-y, 0px), 0);
+      filter: blur(var(--hero-copy-blur, 0px));
+      will-change: transform, opacity, filter;
     }
 
     .hero-tag {
@@ -514,216 +558,9 @@
       box-shadow: 0 0 14px rgba(143, 209, 199, 0.7);
     }
 
-    .hero-image {
-      position: relative;
-      z-index: 2;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      min-height: 92svh;
-      padding: 6.6rem 4rem 3.4rem 0;
-    }
-
-    .hero-image::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(7, 28, 34, 0.55) 0%, transparent 28%);
-      pointer-events: none;
-    }
-
-    .hero-showcase {
-      position: relative;
-      z-index: 4;
-      width: min(510px, 100%);
-      transform-style: preserve-3d;
-      animation: hover-float-sec12 5s ease-in-out infinite;
-    }
-
-    .showcase-card {
-      position: relative;
-      min-height: 565px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.045)),
-        rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(22px);
-      box-shadow: var(--shadow-dark);
-    }
-
-    .showcase-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      opacity: 0;
-      pointer-events: none;
-      background: radial-gradient(700px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(143, 209, 199, 0.18), transparent 42%);
-      transition: opacity 0.45s ease;
-    }
-
-    .showcase-card:hover::before { opacity: 1; }
-
-    .showcase-card::after {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      z-index: 0;
-      background:
-        linear-gradient(135deg, rgba(143, 209, 199, 0.6), transparent 36%, rgba(239, 125, 103, 0.32) 82%, transparent);
-      opacity: 0.45;
-      pointer-events: none;
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      padding: 1px;
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-    }
-
-    .showcase-top,
-    .body-scan,
-    .care-stack {
-      position: relative;
-      z-index: 2;
-    }
-
-    .showcase-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.8rem;
-      padding: 1.15rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.5rem 0.72rem;
-      border: 1px solid rgba(143, 209, 199, 0.22);
-      border-radius: 999px;
-      color: rgba(251, 255, 253, 0.82);
-      background: rgba(7, 28, 34, 0.42);
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 0 0 rgba(143, 209, 199, 0.42);
-      animation: pulse-sec12 2s infinite;
-      flex: 0 0 auto;
-    }
-
-    .body-scan {
-      min-height: 286px;
-      display: grid;
-      place-items: center;
-      padding: 2rem;
-    }
-
-    .body-scan::before {
-      content: "";
-      position: absolute;
-      width: min(330px, 78%);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      border: 1px solid rgba(143, 209, 199, 0.2);
-      animation: morph 8s ease-in-out infinite;
-    }
-
-    .body-scan::after {
-      content: "";
-      position: absolute;
-      width: min(250px, 62%);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(143, 209, 199, 0.18), transparent 68%);
-      filter: blur(8px);
-      animation: spotlight-sec12 8s ease-in-out infinite alternate;
-    }
-
-    .body-scan svg {
-      position: relative;
-      z-index: 1;
-      width: min(230px, 70vw);
-      filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.32));
-    }
-
-    .draw-path {
-      stroke-dasharray: 700;
-      stroke-dashoffset: 700;
-      animation: dash 2s var(--ease-out-expo) forwards;
-    }
-
-    .care-stack {
-      display: grid;
-      gap: 0.72rem;
-      margin: 0 1.15rem 1rem;
-    }
-
-    .care-card {
-      display: grid;
-      grid-template-columns: 50px 1fr auto;
-      align-items: center;
-      gap: 0.8rem;
-      min-height: 72px;
-      padding: 0.82rem;
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(7, 28, 34, 0.66);
-      backdrop-filter: blur(18px);
-      transform: translateY(16px);
-      opacity: 0;
-      animation: cardIn 0.85s var(--ease-out-expo) forwards;
-    }
-
-    .care-card:nth-child(2) { animation-delay: 0.16s; }
-    .care-card:nth-child(3) { animation-delay: 0.32s; }
-
-    .care-card b {
-      display: block;
-      font-size: 0.92rem;
-      margin-bottom: 0.22rem;
-    }
-
-    .care-card small {
-      display: block;
-      color: rgba(251, 255, 253, 0.58);
-      line-height: 1.35;
-    }
-
-    .care-icon {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      background: rgba(143, 209, 199, 0.12);
-      color: var(--gold);
-      border: 1px solid rgba(143, 209, 199, 0.22);
-    }
-
-    .grow-bar {
-      width: 38px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--gold);
-      transform-origin: left center;
-      animation: grow 1.4s var(--ease-out-expo) infinite alternate;
-    }
-
     .next-hint {
       position: relative;
-      z-index: 3;
+      z-index: 5;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1px;
@@ -756,7 +593,8 @@
     }
 
     @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(30px); filter: blur(12px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
     }
 
     @keyframes heroImgReveal {
@@ -815,10 +653,9 @@
       .nav.scrolled { padding: 0.9rem 2rem; }
       .nav-links { gap: 1.5rem; }
       .nav-phone { display: none; }
-      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero { min-height: 320vh; }
       .hero-content { padding: 7rem 3rem 2.8rem; }
-      .hero-image { min-height: 620px; padding: 0 3rem 3rem; }
-      .hero::after { bottom: 0.18em; }
+      .hero-sticky::after { bottom: 0.18em; }
       .next-hint { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -861,25 +698,6 @@
         font-size: 0.72rem;
         margin-top: 1rem;
       }
-      .hero-image {
-        min-height: 480px;
-        padding: 0 1.15rem 2rem;
-      }
-      .showcase-card { min-height: 440px; }
-      .showcase-top { padding: 0.8rem; }
-      .status-pill { font-size: 0.48rem; padding: 0.42rem 0.5rem; }
-      .body-scan { min-height: 205px; padding: 1rem; }
-      .body-scan svg { width: 158px; }
-      .care-stack { margin: 0 0.8rem 0.8rem; gap: 0.55rem; }
-      .care-card {
-        grid-template-columns: 40px 1fr auto;
-        min-height: 58px;
-        padding: 0.58rem;
-      }
-      .care-icon { width: 34px; height: 34px; }
-      .care-card b { font-size: 0.78rem; }
-      .care-card small { font-size: 0.67rem; }
-      .grow-bar { width: 26px; }
       .next-hint { grid-template-columns: 1fr 1fr; }
       .hint-card {
         min-height: 76px;
@@ -925,78 +743,35 @@
 
   <main id="home">
     <section class="hero" aria-label="Home hero">
-      <video class="hero-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-        <source src="raw_file/hero_imagem_01.mp4" type="video/mp4">
-      </video>
-      <canvas id="fog-canvas-sec12" aria-hidden="true"></canvas>
+      <div class="hero-sticky">
+        <canvas class="hero-frame-canvas" id="heroFrameCanvas" aria-hidden="true"></canvas>
+        <canvas id="fog-canvas-sec12" aria-hidden="true"></canvas>
 
-      <div class="hero-content">
-        <div class="hero-tag">
-          <span class="hero-tag-line"></span>
-          <span class="hero-tag-text">Expert physical therapy in Austin</span>
-        </div>
+        <div class="hero-content">
+          <div class="hero-tag">
+            <span class="hero-tag-line"></span>
+            <span class="hero-tag-text">Expert physical therapy in Austin</span>
+          </div>
 
-        <h1 class="hero-title">
-          <span>Move Better.</span>
-          <span class="title-stroke">Live Fully.</span>
-          <span>Feel Like <span class="title-gold">Yourself Again.</span></span>
-        </h1>
+          <h1 class="hero-title">
+            <span>Move Better.</span>
+            <span class="title-stroke">Live Fully.</span>
+            <span>Feel Like <span class="title-gold">Yourself Again.</span></span>
+          </h1>
 
-        <p class="hero-desc">
-          Expert physical therapy in Austin - personalized care that gets you back to the activities and people you love, faster.
-        </p>
+          <p class="hero-desc">
+            Expert physical therapy in Austin - personalized care that gets you back to the activities and people you love, faster.
+          </p>
 
-        <div class="hero-actions">
-          <a class="btn-primary" href="#book"><span>Book Your Free Consultation</span><svg width="16" height="16"><use href="#icon-arrow"></use></svg></a>
-          <a class="btn-outline" href="#services">See Our Services <svg width="16" height="16"><use href="#icon-arrow"></use></svg></a>
-        </div>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#book"><span>Book Your Free Consultation</span><svg width="16" height="16"><use href="#icon-arrow"></use></svg></a>
+            <a class="btn-outline" href="#services">See Our Services <svg width="16" height="16"><use href="#icon-arrow"></use></svg></a>
+          </div>
 
-        <div class="hero-trust" aria-label="Trust notes">
-          <span>No referral needed</span>
-          <span>Most insurance accepted</span>
-          <span>Same-week appointments available</span>
-        </div>
-
-      </div>
-
-      <div class="hero-image">
-        <div class="hero-showcase" id="controller-wrapper-sec12">
-          <div class="showcase-card" id="showcaseCard">
-            <div class="showcase-top">
-              <span class="status-pill"><span class="pulse-dot"></span> Now accepting patients</span>
-              <span class="status-pill">Same-week visits</span>
-            </div>
-
-            <div class="body-scan">
-              <svg viewBox="0 0 260 340" role="img" aria-label="Animated recovery body map">
-                <path d="M130 32c22 0 40 18 40 40s-18 40-40 40-40-18-40-40 18-40 40-40z" fill="rgba(251,255,253,.92)" stroke="#8fd1c7" stroke-width="3"/>
-                <path class="draw-path" d="M130 115v142" fill="none" stroke="#8fd1c7" stroke-width="5" stroke-linecap="round"/>
-                <path class="draw-path" d="M92 151c25-12 51-12 76 0M86 198c31 13 57 13 88 0M101 246c21 11 37 11 58 0" fill="none" stroke="#79c8c0" stroke-width="4" stroke-linecap="round"/>
-                <path class="draw-path" d="M130 145c-28 19-49 40-64 63M130 145c28 19 49 40 64 63M130 255c-21 24-34 46-38 66M130 255c21 24 34 46 38 66" fill="none" stroke="#ef7d67" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="130" cy="151" r="9" fill="#ef7d67"/>
-                <circle cx="130" cy="198" r="8" fill="#8fd1c7"/>
-                <circle cx="130" cy="246" r="7" fill="#79c8c0"/>
-              </svg>
-            </div>
-
-            <div class="care-stack">
-              <div class="care-card">
-                <span class="care-icon"><svg width="24" height="24"><use href="#icon-spine"></use></svg></span>
-                <div><b>Evaluate</b><small>Movement screen and goals</small></div>
-                <span class="grow-bar"></span>
-              </div>
-              <div class="care-card">
-                <span class="care-icon"><svg width="24" height="24"><use href="#icon-heart"></use></svg></span>
-                <div><b>Treat</b><small>Hands-on personalized care</small></div>
-                <span class="grow-bar"></span>
-              </div>
-              <div class="care-card">
-                <span class="care-icon"><svg width="24" height="24"><use href="#icon-shield"></use></svg></span>
-                <div><b>Recover</b><small>Strength for real life</small></div>
-                <span class="grow-bar"></span>
-              </div>
-            </div>
-
+          <div class="hero-trust" aria-label="Trust notes">
+            <span>No referral needed</span>
+            <span>Most insurance accepted</span>
+            <span>Same-week appointments available</span>
           </div>
         </div>
       </div>
@@ -1016,6 +791,12 @@
     const progress = document.getElementById("pageProgress");
     const hamburger = document.getElementById("hamburger");
     const mobileNav = document.getElementById("mobileNav");
+    const hero = document.querySelector(".hero");
+    const heroContent = document.querySelector(".hero-content");
+
+    function clamp(value, min, max) {
+      return Math.min(Math.max(value, min), max);
+    }
 
     function handleScroll() {
       const currentScroll = window.scrollY;
@@ -1052,35 +833,230 @@
       });
     });
 
-    const showcaseCard = document.getElementById("showcaseCard");
-    if (showcaseCard) {
-      showcaseCard.addEventListener("pointermove", (event) => {
-        const rect = showcaseCard.getBoundingClientRect();
-        showcaseCard.style.setProperty("--mouse-x", event.clientX - rect.left + "px");
-        showcaseCard.style.setProperty("--mouse-y", event.clientY - rect.top + "px");
-      });
+    const heroFrameCanvas = document.getElementById("heroFrameCanvas");
+    let heroProgress = 0;
+    const heroMetrics = {
+      top: 0,
+      height: 1,
+      range: 1,
+      pinState: ""
+    };
+
+    function measureHero() {
+      if (!hero) return;
+      const rect = hero.getBoundingClientRect();
+      heroMetrics.top = window.scrollY + rect.top;
+      heroMetrics.height = hero.offsetHeight || window.innerHeight;
+      heroMetrics.range = Math.max(heroMetrics.height - window.innerHeight, 1);
     }
 
-    const wrapper = document.getElementById("controller-wrapper-sec12");
-    if (wrapper) {
-      document.addEventListener("mousemove", (event) => {
-        if (window.innerWidth < 1024) return;
-        const x = (window.innerWidth / 2 - event.pageX) / 42;
-        const y = (window.innerHeight / 2 - event.pageY) / 42;
-        wrapper.style.transform = "rotateY(" + x + "deg) rotateX(" + y + "deg)";
-      });
-      document.addEventListener("mouseleave", () => {
-        wrapper.style.transform = "rotateY(0deg) rotateX(0deg)";
-      });
+    function setHeroPinState(state) {
+      if (!hero || heroMetrics.pinState === state) return;
+      heroMetrics.pinState = state;
+      hero.classList.toggle("is-pinned", state === "pinned");
+      hero.classList.toggle("is-after", state === "after");
     }
 
-    const heroMedia = document.querySelector(".hero-bg-video");
-    window.addEventListener("scroll", () => {
-      const scrolled = window.scrollY;
-      if (heroMedia && scrolled < window.innerHeight) {
-        heroMedia.style.transform = "translateY(" + scrolled * 0.12 + "px)";
+    function updateHeroTextMotion() {
+      if (!hero || !heroContent) return;
+      const localScroll = window.scrollY - heroMetrics.top;
+      heroProgress = clamp(localScroll / heroMetrics.range, 0, 1);
+
+      if (localScroll < 0) {
+        setHeroPinState("before");
+      } else if (localScroll >= heroMetrics.range) {
+        setHeroPinState("after");
+      } else {
+        setHeroPinState("pinned");
       }
-    }, { passive: true });
+
+      const exit = clamp((heroProgress - 0.74) / 0.26, 0, 1);
+      const y = -170 * heroProgress;
+      const opacity = clamp(1 - exit * 0.92, 0, 1);
+      const blur = exit * 12;
+
+      heroContent.style.setProperty("--hero-copy-y", y.toFixed(2) + "px");
+      heroContent.style.setProperty("--hero-copy-opacity", opacity.toFixed(3));
+      heroContent.style.setProperty("--hero-copy-blur", blur.toFixed(2) + "px");
+    }
+
+    measureHero();
+    window.addEventListener("resize", measureHero, { passive: true });
+
+    if (heroFrameCanvas) {
+      const frameCtx = heroFrameCanvas.getContext("2d", { alpha: false, desynchronized: true });
+      const frameCount = 121;
+      const frameBase = "raw_file/hero_frames/frame_";
+      const frameExt = ".jpg";
+      const frames = new Array(frameCount);
+      const loadingFrames = new Set();
+      const queuedFrames = new Set();
+      let loadQueue = [];
+      let activeLoads = 0;
+      let loadedFrames = 0;
+      let frameProgress = 0;
+      let lastFrameIndex = -1;
+      let canvasDirty = true;
+      let lastRenderAt = performance.now();
+      let resizeTimer;
+
+      function resizeHeroFrameCanvas() {
+        const cssWidth = Math.max(window.innerWidth, 1);
+        const cssHeight = Math.max(window.innerHeight, 1);
+        const dpr = clamp(window.devicePixelRatio || 1, 1, 1.35);
+        const scale = Math.min(dpr, 1440 / cssWidth, 900 / cssHeight);
+        const width = Math.max(Math.round(cssWidth * scale), 1);
+        const height = Math.max(Math.round(cssHeight * scale), 1);
+
+        if (heroFrameCanvas.width !== width || heroFrameCanvas.height !== height) {
+          heroFrameCanvas.width = width;
+          heroFrameCanvas.height = height;
+          canvasDirty = true;
+        }
+      }
+
+      function drawCover(source, context, width, height) {
+        const sourceWidth = source.naturalWidth || source.width || width;
+        const sourceHeight = source.naturalHeight || source.height || height;
+        const sourceRatio = sourceWidth / sourceHeight;
+        const targetRatio = width / height;
+        let sx = 0;
+        let sy = 0;
+        let sw = sourceWidth;
+        let sh = sourceHeight;
+
+        if (sourceRatio > targetRatio) {
+          sw = sourceHeight * targetRatio;
+          sx = (sourceWidth - sw) / 2;
+        } else {
+          sh = sourceWidth / targetRatio;
+          sy = (sourceHeight - sh) / 2;
+        }
+
+        context.drawImage(source, sx, sy, sw, sh, 0, 0, width, height);
+      }
+
+      function frameUrl(index) {
+        return frameBase + String(index).padStart(3, "0") + frameExt;
+      }
+
+      function nearestFrame(index) {
+        const clamped = clamp(index, 0, frameCount - 1);
+        for (let offset = 0; offset < frameCount; offset++) {
+          const left = clamped - offset;
+          const right = clamped + offset;
+          if (frames[left]) return frames[left];
+          if (frames[right]) return frames[right];
+        }
+        return null;
+      }
+
+      function drawHeroFrame(progressValue, force) {
+        if (!frameCtx) return;
+        const width = heroFrameCanvas.width;
+        const height = heroFrameCanvas.height;
+        const frameIndex = Math.round(clamp(progressValue, 0, 1) * (frameCount - 1));
+        const frame = nearestFrame(frameIndex);
+
+        ensurePriorityFrames(frameIndex);
+        if (!force && !canvasDirty && frameIndex === lastFrameIndex && frame) return;
+
+        frameCtx.clearRect(0, 0, width, height);
+        if (frame) {
+          drawCover(frame, frameCtx, width, height);
+          lastFrameIndex = frameIndex;
+          canvasDirty = false;
+        }
+      }
+
+      function enqueueFrame(index, priority) {
+        const clamped = clamp(index, 0, frameCount - 1);
+        if (frames[clamped] || loadingFrames.has(clamped) || queuedFrames.has(clamped)) return;
+        queuedFrames.add(clamped);
+        if (priority) {
+          loadQueue.unshift(clamped);
+        } else {
+          loadQueue.push(clamped);
+        }
+      }
+
+      function ensurePriorityFrames(center) {
+        for (let radius = 0; radius <= 10; radius++) {
+          enqueueFrame(center - radius, true);
+          enqueueFrame(center + radius, true);
+        }
+        pumpFrameQueue();
+      }
+
+      function loadFrame(index) {
+        return new Promise((resolve) => {
+          const image = new Image();
+          image.decoding = "async";
+          image.onload = async () => {
+            try {
+              frames[index] = "createImageBitmap" in window ? await createImageBitmap(image) : image;
+            } catch (error) {
+              frames[index] = image;
+            }
+            loadedFrames++;
+            if (index === 0 || index === lastFrameIndex) {
+              canvasDirty = true;
+              drawHeroFrame(frameProgress, true);
+            }
+            resolve();
+          };
+          image.onerror = resolve;
+          image.src = frameUrl(index);
+        });
+      }
+
+      function pumpFrameQueue() {
+        const concurrency = navigator.hardwareConcurrency && navigator.hardwareConcurrency < 6 ? 4 : 8;
+        while (activeLoads < concurrency && loadQueue.length) {
+          const index = loadQueue.shift();
+          queuedFrames.delete(index);
+          if (frames[index] || loadingFrames.has(index)) continue;
+          activeLoads++;
+          loadingFrames.add(index);
+          loadFrame(index).finally(() => {
+            activeLoads--;
+            loadingFrames.delete(index);
+            pumpFrameQueue();
+          });
+        }
+      }
+
+      function primeFrameQueue() {
+        for (let index = 0; index < frameCount; index++) enqueueFrame(index, false);
+        pumpFrameQueue();
+      }
+
+      function renderFrameLoop(now) {
+        const delta = Math.min((now - lastRenderAt) / 16.67, 2.4);
+        lastRenderAt = now;
+        updateHeroTextMotion();
+        frameProgress += (heroProgress - frameProgress) * clamp(0.2 * delta, 0.1, 0.48);
+        if (Math.abs(heroProgress - frameProgress) < 0.0008) frameProgress = heroProgress;
+        drawHeroFrame(frameProgress, false);
+        requestAnimationFrame(renderFrameLoop);
+      }
+
+      window.addEventListener("resize", () => {
+        measureHero();
+        resizeHeroFrameCanvas();
+        drawHeroFrame(frameProgress, true);
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          canvasDirty = true;
+          drawHeroFrame(frameProgress, true);
+        }, 120);
+      }, { passive: true });
+
+      resizeHeroFrameCanvas();
+      updateHeroTextMotion();
+      primeFrameQueue();
+      requestAnimationFrame(renderFrameLoop);
+    }
 
     const canvas = document.getElementById("fog-canvas-sec12");
     if (canvas) {
