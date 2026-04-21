@@ -43,6 +43,7 @@
     html {
       scroll-behavior: smooth;
       overflow-x: hidden;
+      scroll-padding-top: 86px;
     }
 
     body {
@@ -52,6 +53,7 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       text-rendering: geometricPrecision;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
     }
 
     body::after {
@@ -70,6 +72,20 @@
     button { border: 0; background: none; cursor: pointer; font: inherit; }
     img { display: block; max-width: 100%; }
 
+    ::selection {
+      color: var(--black);
+      background: var(--gold-light);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    section[id] {
+      scroll-margin-top: 86px;
+    }
+
     .page-progress {
       position: fixed;
       top: 0;
@@ -79,6 +95,19 @@
       height: 3px;
       background: linear-gradient(90deg, var(--aqua), var(--coral), var(--gold-light));
       box-shadow: 0 0 22px rgba(121, 200, 192, 0.65);
+    }
+
+    .site-cursor-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+      opacity: 0.58;
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(520px circle at var(--glow-x, 50vw) var(--glow-y, 50vh), rgba(143, 209, 199, 0.1), transparent 48%),
+        radial-gradient(340px circle at var(--glow-x, 50vw) var(--glow-y, 50vh), rgba(239, 125, 103, 0.055), transparent 58%);
+      transition: opacity 0.35s ease;
     }
 
     .sr-only {
@@ -174,6 +203,11 @@
 
     .nav-links a:hover { color: var(--gold); }
     .nav-links a:hover::after { width: 100%; }
+    .nav-links a.is-active {
+      color: var(--gold-light);
+      text-shadow: 0 0 18px rgba(143, 209, 199, 0.34);
+    }
+    .nav-links a.is-active::after { width: 100%; }
 
     .nav-right {
       display: flex;
@@ -220,6 +254,17 @@
       transition: transform 0.7s var(--ease-out-expo);
     }
 
+    .nav-cta::after {
+      content: "";
+      position: absolute;
+      inset: -180%;
+      opacity: 0;
+      pointer-events: none;
+      background: conic-gradient(from 90deg at 50% 50%, transparent 0%, transparent 76%, rgba(201, 241, 236, 0.9) 100%);
+      animation: spinBeam 3.8s linear infinite;
+      transition: opacity 0.35s ease;
+    }
+
     .nav-cta:hover {
       background: var(--gold);
       color: var(--black);
@@ -227,6 +272,7 @@
     }
 
     .nav-cta:hover::before { transform: translateX(120%) skewX(-18deg); }
+    .nav-cta:hover::after { opacity: 0.42; }
     .nav-cta span, .nav-cta svg { position: relative; z-index: 1; }
 
     .nav-hamburger {
@@ -328,6 +374,7 @@
         linear-gradient(rgba(143, 209, 199, 0.06) 1px, transparent 1px);
       background-size: 64px 64px;
       mask-image: radial-gradient(circle at 55% 45%, black, transparent 78%);
+      animation: gridDrift 18s linear infinite;
     }
 
     .hero-sticky::after {
@@ -500,6 +547,14 @@
       box-shadow: 0 0 36px rgba(143, 209, 199, 0.34);
     }
 
+    .btn-primary:active,
+    .btn-outline:active,
+    .nav-cta:active,
+    .contact-call:active,
+    .contact-submit:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
     .btn-primary:hover::before { transform: translateX(105%) skewX(-18deg); }
     .btn-primary span, .btn-primary svg { position: relative; z-index: 2; }
 
@@ -569,6 +624,7 @@
       width: 40px;
       height: 1px;
       background: var(--gold-dark);
+      transform-origin: left center;
     }
 
     .section-tag-text {
@@ -578,6 +634,10 @@
       font-weight: 900;
       letter-spacing: 0.28em;
       text-transform: uppercase;
+    }
+
+    .section-tag.reveal.visible .section-tag-line {
+      animation: tagLineGrow 0.9s var(--ease-out-expo) both;
     }
 
     .about-section {
@@ -810,6 +870,12 @@
       padding: 1.2rem;
       background: rgba(255, 255, 255, 0.76);
       backdrop-filter: blur(18px);
+      transition: background 0.35s ease, transform 0.35s var(--ease-out-expo);
+    }
+
+    .about-stat:hover {
+      background: rgba(255, 255, 255, 0.92);
+      transform: translateY(-3px);
     }
 
     .about-stat strong {
@@ -821,6 +887,12 @@
       font-weight: 400;
       letter-spacing: 0.05em;
       line-height: 0.9;
+      transition: text-shadow 0.35s ease, color 0.35s ease;
+    }
+
+    .about-stat:hover strong {
+      color: var(--black);
+      text-shadow: 0 0 22px rgba(143, 209, 199, 0.24);
     }
 
     .about-stat span {
@@ -1736,6 +1808,13 @@
       transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, transform 0.25s var(--ease-out-expo);
     }
 
+    .contact-field input:hover,
+    .contact-field select:hover,
+    .contact-field textarea:hover {
+      border-color: rgba(14, 111, 106, 0.24);
+      background: rgba(255, 255, 255, 0.94);
+    }
+
     .contact-field textarea {
       min-height: 118px;
       padding-top: 0.86rem;
@@ -1756,9 +1835,17 @@
     }
 
     .visit-type {
-      display: grid;
-      gap: 0.42rem;
+      display: block;
       border: 0;
+      min-inline-size: 0;
+    }
+
+    .visit-type legend {
+      display: block;
+      width: 100%;
+      margin: 0 0 0.95rem;
+      padding: 0;
+      line-height: 1.35;
     }
 
     .contact-pill-group {
@@ -1880,20 +1967,87 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1px;
-      background: rgba(143, 209, 199, 0.16);
-      border-top: 1px solid rgba(143, 209, 199, 0.2);
+      overflow: hidden;
+      background: rgba(14, 111, 106, 0.22);
+      border-top: 1px solid rgba(143, 209, 199, 0.24);
+      border-bottom: 1px solid rgba(14, 111, 106, 0.13);
     }
 
     .hint-card {
-      min-height: 88px;
-      padding: 1.2rem 1.4rem;
-      background: #fbfffd;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) 22px;
+      gap: 0.9rem;
+      align-items: center;
+      min-height: 112px;
+      padding: 1.1rem 1.25rem;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(239, 250, 247, 0.86)),
+        #fbfffd;
       color: var(--black);
+      transition: transform 0.35s var(--ease-out-expo), background 0.35s ease, box-shadow 0.35s ease;
     }
 
-    .hint-card span {
+    .hint-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(14, 111, 106, 0.15), transparent 42%),
+        linear-gradient(110deg, transparent 22%, rgba(239, 125, 103, 0.09) 48%, transparent 66%);
+      transition: opacity 0.4s ease;
+    }
+
+    .hint-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -40%;
+      width: 34%;
+      opacity: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.56), transparent);
+      transform: skewX(-18deg);
+    }
+
+    .hint-card:hover {
+      transform: translateY(-4px);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(229, 247, 243, 0.93)),
+        #fbfffd;
+      box-shadow: 0 18px 42px rgba(7, 28, 34, 0.12);
+    }
+
+    .hint-card:hover::before { opacity: 1; }
+    .hint-card:hover::after { animation: shimmerSweep 1.1s var(--ease-out-expo) both; }
+
+    .hint-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(14, 111, 106, 0.16);
+      border-radius: 8px;
+      color: var(--gold-dark);
+      background: rgba(229, 247, 243, 0.72);
+      transition: transform 0.35s var(--ease-elastic), color 0.35s ease, background 0.35s ease;
+    }
+
+    .hint-card:hover .hint-icon {
+      color: var(--black);
+      background: rgba(143, 209, 199, 0.3);
+      transform: scale(1.08) rotate(-2deg);
+    }
+
+    .hint-card > div > span {
       display: block;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.32rem;
       color: var(--gold-dark);
       font-family: var(--mono);
       font-size: 0.58rem;
@@ -1908,9 +2062,42 @@
       line-height: 1.35;
     }
 
+    .hint-arrow {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      color: rgba(14, 111, 106, 0.56);
+      transform: translateX(-4px);
+      opacity: 0.52;
+      transition: transform 0.35s var(--ease-out-expo), opacity 0.35s ease, color 0.35s ease;
+    }
+
+    .hint-card:hover .hint-arrow {
+      color: var(--gold-dark);
+      opacity: 1;
+      transform: translateX(0);
+    }
+
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(30px); filter: blur(12px); }
       to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    @keyframes gridDrift {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 64px 64px, 64px 64px; }
+    }
+
+    @keyframes shimmerSweep {
+      0% { opacity: 0; transform: translateX(0) skewX(-18deg); }
+      20% { opacity: 0.72; }
+      100% { opacity: 0; transform: translateX(420%) skewX(-18deg); }
+    }
+
+    @keyframes tagLineGrow {
+      from { transform: scaleX(0.18); opacity: 0.35; }
+      to { transform: scaleX(1); opacity: 1; }
     }
 
     @keyframes heroImgReveal {
@@ -1978,6 +2165,10 @@
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
       }
+    }
+
+    @media (pointer: coarse) {
+      .site-cursor-glow { display: none; }
     }
 
     @media (max-width: 1180px) {
@@ -2090,9 +2281,15 @@
       .next-hint { grid-template-columns: 1fr 1fr; }
       .hint-card {
         min-height: 76px;
+        grid-template-columns: 36px minmax(0, 1fr);
         padding: 0.9rem 1rem;
       }
-      .hint-card span { font-size: 0.5rem; }
+      .hint-icon {
+        width: 36px;
+        height: 36px;
+      }
+      .hint-arrow { display: none; }
+      .hint-card > div > span { font-size: 0.5rem; }
       .hint-card strong { font-size: 0.82rem; }
       .about-section {
         padding: 4.2rem max(1rem, 5vw);
@@ -2343,6 +2540,7 @@
 </head>
 <body>
   <div class="page-progress" id="pageProgress"></div>
+  <div class="site-cursor-glow" id="siteCursorGlow" aria-hidden="true"></div>
 
   <svg class="sr-only" aria-hidden="true">
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -2364,7 +2562,7 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-right">
-      <a class="nav-phone" href="tel:+15550000000"><svg width="17" height="17"><use href="#icon-phone"></use></svg> (555) 000-0000</a>
+      <a class="nav-phone" href="tel:+15125550148"><svg width="17" height="17"><use href="#icon-phone"></use></svg> (512) 555-0148</a>
       <a class="nav-cta" href="#book"><span>Book Appointment</span><svg width="14" height="14"><use href="#icon-arrow"></use></svg></a>
       <button class="nav-hamburger" id="hamburger" type="button" aria-label="Open navigation"><span></span><span></span><span></span></button>
     </div>
@@ -2415,10 +2613,26 @@
 
     <section class="next-hint" id="services" aria-label="Next section preview">
       <span id="booking-preview" class="sr-only">Booking preview anchor</span>
-      <article class="hint-card"><span>Service 01</span><strong>Back & Neck Pain Relief</strong></article>
-      <article class="hint-card"><span>Service 02</span><strong>Sports Injury Rehabilitation</strong></article>
-      <article class="hint-card"><span>Service 03</span><strong>Post-Surgery Recovery</strong></article>
-      <article class="hint-card"><span>Service 04</span><strong>Mobility & Strength Plans</strong></article>
+      <article class="hint-card interactive-card">
+        <span class="hint-icon"><svg width="22" height="22"><use href="#icon-spine"></use></svg></span>
+        <div><span>Service 01</span><strong>Back &amp; Neck Pain Relief</strong></div>
+        <span class="hint-arrow"><svg width="18" height="18"><use href="#icon-arrow"></use></svg></span>
+      </article>
+      <article class="hint-card interactive-card">
+        <span class="hint-icon"><svg width="22" height="22"><use href="#icon-heart"></use></svg></span>
+        <div><span>Service 02</span><strong>Sports Injury Rehabilitation</strong></div>
+        <span class="hint-arrow"><svg width="18" height="18"><use href="#icon-arrow"></use></svg></span>
+      </article>
+      <article class="hint-card interactive-card">
+        <span class="hint-icon"><svg width="22" height="22"><use href="#icon-shield"></use></svg></span>
+        <div><span>Service 03</span><strong>Post-Surgery Recovery</strong></div>
+        <span class="hint-arrow"><svg width="18" height="18"><use href="#icon-arrow"></use></svg></span>
+      </article>
+      <article class="hint-card interactive-card">
+        <span class="hint-icon"><svg width="22" height="22"><use href="#icon-calendar"></use></svg></span>
+        <div><span>Service 04</span><strong>Mobility &amp; Strength Plans</strong></div>
+        <span class="hint-arrow"><svg width="18" height="18"><use href="#icon-arrow"></use></svg></span>
+      </article>
     </section>
 
     <section class="about-section" id="about" aria-label="About Revive and Co. Physical Therapy">
@@ -2695,10 +2909,12 @@
   <script>
     const nav = document.getElementById("nav");
     const progress = document.getElementById("pageProgress");
+    const siteCursorGlow = document.getElementById("siteCursorGlow");
     const hamburger = document.getElementById("hamburger");
     const mobileNav = document.getElementById("mobileNav");
     const hero = document.querySelector(".hero");
     const heroContent = document.querySelector(".hero-content");
+    const navAnchorLinks = Array.from(document.querySelectorAll(".nav-links a"));
     let storySection = null;
     let storyTimeline = null;
     let storyItems = [];
@@ -2722,12 +2938,26 @@
       });
     }
 
+    function updateActiveNav() {
+      let activeHref = "";
+      navAnchorLinks.forEach((link) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (target && target.getBoundingClientRect().top <= 170) {
+          activeHref = link.getAttribute("href");
+        }
+      });
+      navAnchorLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.getAttribute("href") === activeHref);
+      });
+    }
+
     function handleScroll() {
       const currentScroll = window.scrollY;
       nav.classList.toggle("scrolled", currentScroll > 80);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.width = (max > 0 ? currentScroll / max * 100 : 0) + "%";
       updateStoryTimeline();
+      updateActiveNav();
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -2746,6 +2976,13 @@
     }
 
     window.closeMobileNav = closeMobileNav;
+
+    if (siteCursorGlow && window.matchMedia("(pointer: fine)").matches) {
+      window.addEventListener("pointermove", (event) => {
+        siteCursorGlow.style.setProperty("--glow-x", event.clientX + "px");
+        siteCursorGlow.style.setProperty("--glow-y", event.clientY + "px");
+      }, { passive: true });
+    }
 
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener("click", function (event) {
