@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revive & Co. Physical Therapy | Move Better. Live Fully.</title>
+  <meta name="description" content="Expert physical therapy in Austin with personalized care, same-week appointments, and a patient-first recovery plan.">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="page-progress" id="pageProgress"></div>
+  <div class="site-cursor-glow" id="siteCursorGlow" aria-hidden="true"></div>
+
+  <svg class="sr-only" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-spine" viewBox="0 0 24 24"><path d="M12 3c-1.8 1.3-2.2 2.8-1.3 4.3.7 1.2 2.4 1.8 3.1 3.2 1 2-.7 3.3-2.2 4.5-1.7 1.4-2.3 3.2-.7 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.4 6.8h4.7m-2.5 4.2h4.9m-6.6 4.4h4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.3 5.7a5 5 0 0 0-7.1 0L12 6.9l-1.2-1.2a5 5 0 1 0-7.1 7.1L12 21l8.3-8.2a5 5 0 0 0 0-7.1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7 3v3m10-3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.8 2.8 8.2 7 10 4.2-1.8 7-5.2 7-10V6l-7-3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M7 4h3l1.4 4-2 1.2c1 2.3 2.8 4.1 5.1 5.1l1.2-2L20 14v3c0 1.1-.9 2-2 2C10.8 19 5 13.2 5 6c0-1.1.9-2 2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 12.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <nav class="nav" id="nav">
+    <a href="#home" class="nav-logo" aria-label="Revive and Co. Physical Therapy home">REVIVE <span class="logo-ampersand">&amp;</span> CO.</a>
+    <ul class="nav-links" aria-label="Primary navigation">
+      <li><a href="#about">About</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:+15125550148"><svg width="17" height="17"><use href="#icon-phone"></use></svg> (512) 555-0148</a>
+      <a class="nav-cta" href="#book"><span>Book Appointment</span><svg width="14" height="14"><use href="#icon-arrow"></use></svg></a>
+      <button class="nav-hamburger" id="hamburger" type="button" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" onclick="closeMobileNav()">About</a>
+    <a href="#story" onclick="closeMobileNav()">Our Story</a>
+    <a href="#contact" onclick="closeMobileNav()">Contact</a>
+    <a href="#book" onclick="closeMobileNav()">Book</a>
+  </div>
+
+  <main id="home">
+    <section class="hero" aria-label="Home hero">
+      <div class="hero-sticky">
+        <canvas class="hero-frame-canvas" id="heroFrameCanvas" aria-hidden="true"></canvas>
+        <canvas id="fog-canvas-sec12" aria-hidden="true"></canvas>
+
+        <div class="hero-content">
+          <div class="hero-tag">
+            <span class="hero-tag-line"></span>
+            <span class="hero-tag-text">Expert physical therapy in Austin</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span>Move Better.</span>
+            <span class="title-stroke">Live Fully.</span>
+            <span>Feel Like <span class="title-gold">Yourself Again.</span></span>
+          </h1>
+
+          <p class="hero-desc">
+            Expert physical therapy in Austin - personalized care that gets you back to the activities and people you love, faster.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#book"><span>Book Your Free Consultation</span><svg width="16" height="16"><use href="#icon-arrow"></use></svg></a>
+            <a class="btn-outline" href="#services">See Our Services <svg width="16" height="16"><use href="#icon-arrow"></use></svg></a>
+          </div>
+
+          <div class="hero-trust" aria-label="Trust notes">
+            <span>No referral needed</span>
+            <span>Most insurance accepted</span>
+            <span>Same-week appointments available</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="next-hint" id="services" aria-label="Next section preview">
+      <span id="booking-preview" class="sr-only">Booking preview anchor</span>
+      <article class="hint-card interactive-card">
+        <span class="hint-icon"><svg width="22" height="22"><use href="#icon-spine"></use></svg></span>
+        <div><span>Service 01</span><strong>Back &amp; Neck Pain Relief</strong></div>
+        <span class="hint-arrow"><svg width="18" height="18"><use href="#icon-arrow"></use></svg></span>
+      </article>
+      <article class="hint-card interactive-card">
+        <span class="hint-icon"><svg width="22" height="22"><use href="#icon-heart"></use></svg></span>
+        <div><span>Service 02</span><strong>Sports Injury Rehabilitation</strong></div>
+        <span class="hint-arrow"><svg width="18" height="18"><use href="#icon-arrow"></use></svg></span>
+      </article>
+      <article class="hint-card interactive-card">
+        <span class="hint-icon"><svg width="22" height="22"><use href="#icon-shield"></use></svg></span>
+        <div><span>Service 03</span><strong>Post-Surgery Recovery</strong></div>
+        <span class="hint-arrow"><svg width="18" height="18"><use href="#icon-arrow"></use></svg></span>
+      </article>
+      <article class="hint-card interactive-card">
+        <span class="hint-icon"><svg width="22" height="22"><use href="#icon-calendar"></use></svg></span>
+        <div><span>Service 04</span><strong>Mobility &amp; Strength Plans</strong></div>
+        <span class="hint-arrow"><svg width="18" height="18"><use href="#icon-arrow"></use></svg></span>
+      </article>
+    </section>
+
+    <section class="about-section" id="about" aria-label="About Revive and Co. Physical Therapy">
+      <div class="about-inner">
+        <div class="about-header">
+          <div>
+            <div class="section-tag reveal">
+              <span class="section-tag-line"></span>
+              <span class="section-tag-text">About the clinic</span>
+            </div>
+            <h2 class="about-title reveal reveal-delay-1">Hands-on care for <span class="italic">real life</span> recovery.</h2>
+          </div>
+          <p class="about-copy reveal reveal-delay-2">
+            Revive &amp; Co. is a local Austin physical therapy clinic built around one-on-one attention, clear treatment plans, and measurable progress. We help new patients move from pain and uncertainty to confident daily motion.
+          </p>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-visual reveal reveal-delay-1">
+            <div class="about-image-shell">
+              <img src="assets/media/about_01.png" alt="Physical therapist assessing a patient's leg mobility in a treatment room" loading="lazy">
+              <span class="about-photo-tag">Our Austin team is ready for you</span>
+            </div>
+          </div>
+
+          <div class="about-panel">
+            <div class="about-stats reveal reveal-delay-2" aria-label="Clinic trust metrics">
+              <div class="about-stat"><strong>45</strong><span>minute initial movement evaluation</span></div>
+              <div class="about-stat"><strong>1:1</strong><span>care with a licensed physical therapist</span></div>
+              <div class="about-stat"><strong>24h</strong><span>clear next-step plan after your first visit</span></div>
+            </div>
+
+            <article class="about-card interactive-card reveal reveal-delay-3">
+              <div class="about-card-head">
+                <span class="about-card-icon"><svg width="24" height="24"><use href="#icon-heart"></use></svg></span>
+                <h3>Clinical expertise with a human pace.</h3>
+              </div>
+              <p>
+                Every plan combines manual therapy, strength work, mobility training, and education, so the patient knows what is happening, why it matters, and what to do next.
+              </p>
+            </article>
+
+            <article class="about-card interactive-card reveal reveal-delay-4">
+              <div class="about-card-head">
+                <span class="about-card-icon"><svg width="24" height="24"><use href="#icon-calendar"></use></svg></span>
+                <h3>A simple path from first call to first win.</h3>
+              </div>
+              <div class="about-path">
+                <div class="about-step">
+                  <span class="about-step-num">01</span>
+                  <div class="about-step-body"><strong>Tell us what hurts.</strong><span>Share your symptoms, goals, schedule, and insurance details.</span></div>
+                </div>
+                <div class="about-step">
+                  <span class="about-step-num">02</span>
+                  <div class="about-step-body"><strong>Get evaluated.</strong><span>Your therapist maps movement, strength, and daily-life limitations.</span></div>
+                </div>
+                <div class="about-step">
+                  <span class="about-step-num">03</span>
+                  <div class="about-step-body"><strong>Start moving better.</strong><span>Leave with treatment, home guidance, and a clear recovery timeline.</span></div>
+                </div>
+              </div>
+            </article>
+
+            <div class="about-cta-row reveal reveal-delay-4">
+              <a class="btn-primary" href="#book"><span>Start Your Recovery Plan</span><svg width="16" height="16"><use href="#icon-arrow"></use></svg></a>
+              <a class="btn-outline" href="tel:+15125550148">Call (512) 555-0148 <svg width="16" height="16"><use href="#icon-phone"></use></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section" id="story" aria-label="Our story timeline">
+      <div class="story-sticky">
+        <div class="story-inner">
+          <div class="story-header">
+            <div>
+              <div class="section-tag reveal">
+                <span class="section-tag-line"></span>
+                <span class="section-tag-text">Our story</span>
+              </div>
+              <h2 class="story-title reveal reveal-delay-1">Our story: a journey built by putting <span class="italic">people first.</span></h2>
+            </div>
+            <p class="story-copy reveal reveal-delay-2">
+              Every milestone in our clinic grew from the same promise: listen closely, treat clearly, and help every patient feel seen before they feel rushed.
+            </p>
+          </div>
+
+          <div class="story-timeline" aria-label="Revive and Co. clinic milestones">
+            <div class="story-line" aria-hidden="true"><span class="story-line-fill"></span></div>
+
+            <article class="story-item story-item--left" data-point="0">
+              <div class="story-side">
+                <div class="story-year">
+                  <span class="story-year-number">2020</span>
+                  <span class="story-year-label">Our beginning</span>
+                </div>
+                <div class="story-card interactive-card">
+                  <span class="story-card-meta">First patients</span>
+                  <p>We opened our doors and welcomed our first clients. It was a major challenge, and one we overcame by staying close to the people we served.</p>
+                </div>
+              </div>
+              <span class="story-node" aria-hidden="true"></span>
+            </article>
+
+            <article class="story-item story-item--right" data-point="0.333333">
+              <div class="story-side">
+                <div class="story-year">
+                  <span class="story-year-number">2022</span>
+                  <span class="story-year-label">Consolidation</span>
+                </div>
+                <div class="story-card interactive-card">
+                  <span class="story-card-meta">Trust became structure</span>
+                  <p>It took longer than we imagined at first, but with satisfied clients and steady referrals, our foundation became solid.</p>
+                </div>
+              </div>
+              <span class="story-node" aria-hidden="true"></span>
+            </article>
+
+            <article class="story-item story-item--left" data-point="0.666667">
+              <div class="story-side">
+                <div class="story-year">
+                  <span class="story-year-number">2024</span>
+                  <span class="story-year-label">Growth</span>
+                </div>
+                <div class="story-card interactive-card">
+                  <span class="story-card-meta">Momentum with care</span>
+                  <p>We reached maturity: happy returning clients, constant recommendations, and new conversations about expanding the model.</p>
+                </div>
+              </div>
+              <span class="story-node" aria-hidden="true"></span>
+            </article>
+
+            <article class="story-item story-item--right" data-point="1">
+              <div class="story-side">
+                <div class="story-year">
+                  <span class="story-year-number">2026</span>
+                  <span class="story-year-label">The future</span>
+                </div>
+                <div class="story-card interactive-card">
+                  <span class="story-card-meta">The next chapter</span>
+                  <p>After everything, we realized that through people, through our clients, and through you who may still walk through our door, the sky is the limit.</p>
+                </div>
+              </div>
+              <span class="story-node" aria-hidden="true"></span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-label="Contact Revive and Co. Physical Therapy">
+      <div class="contact-inner">
+        <div class="contact-header">
+          <div>
+            <div class="section-tag reveal">
+              <span class="section-tag-line"></span>
+              <span class="section-tag-text">Contact & appointments</span>
+            </div>
+            <h2 class="contact-title reveal reveal-delay-1">Ready for the first step? Make it <span class="italic">simple.</span></h2>
+          </div>
+          <p class="contact-copy reveal reveal-delay-2">
+            Tell us what is getting in the way of your day. Our care coordinator will match you with the right therapist, confirm coverage, and help you choose the easiest first visit.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <aside class="contact-info reveal reveal-delay-1" aria-label="Clinic contact details">
+            <h3>Your recovery can start with one clear conversation.</h3>
+            <p>
+              No pressure, no complicated handoff. Send a short note to our care team and we will help you understand the next best step.
+            </p>
+
+            <div class="contact-actions">
+              <a class="contact-call" href="mailto:hello@reviveandco.com"><span>Email Our Care Team</span><svg width="16" height="16"><use href="#icon-mail"></use></svg></a>
+            </div>
+
+            <div class="contact-route" aria-label="Clinic location preview">
+              <svg viewBox="0 0 520 180" aria-hidden="true">
+                <defs>
+                  <linearGradient id="contact-route-flow" gradientUnits="userSpaceOnUse" x1="-180" y1="0" x2="40" y2="0">
+                    <stop offset="0" stop-color="#c9f1ec" stop-opacity="0"/>
+                    <stop offset="0.5" stop-color="#c9f1ec" stop-opacity="0.86"/>
+                    <stop offset="1" stop-color="#c9f1ec" stop-opacity="0"/>
+                    <animate attributeName="x1" dur="4.8s" repeatCount="indefinite" values="-180;520;520" keyTimes="0;0.82;1"/>
+                    <animate attributeName="x2" dur="4.8s" repeatCount="indefinite" values="40;740;740" keyTimes="0;0.82;1"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 122 C88 48 148 70 188 112 S284 166 334 98 S420 30 488 66" fill="none" stroke="rgba(251,255,253,0.16)" stroke-width="18" stroke-linecap="round"/>
+                <path class="contact-route-path" d="M32 122 C88 48 148 70 188 112 S284 166 334 98 S420 30 488 66" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <path d="M32 122 C88 48 148 70 188 112 S284 166 334 98 S420 30 488 66" fill="none" stroke="url(#contact-route-flow)" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="32" cy="122" r="7" fill="#ef7d67"/>
+                <circle class="contact-route-traveler" r="5">
+                  <animateMotion dur="4.8s" repeatCount="indefinite" path="M32 122 C88 48 148 70 188 112 S284 166 334 98 S420 30 488 66" keyTimes="0;0.82;1" keyPoints="0;1;1" calcMode="linear"/>
+                </circle>
+                <circle cx="488" cy="66" r="9" fill="#c9f1ec"/>
+              </svg>
+              <div class="contact-route-note">
+                <span><strong>Revive &amp; Co. Austin</strong>1210 South Congress Ave, Suite 204</span>
+                <span><svg width="15" height="15"><use href="#icon-pin"></use></svg> Parking nearby</span>
+              </div>
+            </div>
+          </aside>
+
+          <form class="contact-form reveal reveal-delay-2" id="book" aria-label="Request an appointment">
+            <div class="contact-form-head">
+              <h3>Request a visit</h3>
+              <span class="contact-form-badge"><svg width="15" height="15"><use href="#icon-shield"></use></svg> Secure intake</span>
+            </div>
+
+            <div class="contact-fields">
+              <div class="contact-row">
+                <div class="contact-field">
+                  <label for="contact-name">Full name</label>
+                  <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Jordan Miller" required>
+                </div>
+                <div class="contact-field">
+                  <label for="contact-phone">Phone</label>
+                  <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="(512) 555-0148" required>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-field">
+                  <label for="contact-email">Email</label>
+                  <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="jordan@email.com" required>
+                </div>
+                <div class="contact-field">
+                  <label for="contact-service">What brings you in?</label>
+                  <select id="contact-service" name="service">
+                    <option>Back or neck pain</option>
+                    <option>Sports injury</option>
+                    <option>Post-surgery recovery</option>
+                    <option>Mobility and strength</option>
+                    <option>Not sure yet</option>
+                  </select>
+                </div>
+              </div>
+
+              <fieldset class="visit-type">
+                <legend>Visit type</legend>
+                <div class="contact-pill-group">
+                  <label class="contact-pill"><input class="sr-only" type="radio" name="visitType" value="first-visit" checked>First visit</label>
+                  <label class="contact-pill"><input class="sr-only" type="radio" name="visitType" value="follow-up">Follow-up</label>
+                  <label class="contact-pill"><input class="sr-only" type="radio" name="visitType" value="screening">Screening</label>
+                </div>
+              </fieldset>
+
+              <div class="contact-row">
+                <div class="contact-field">
+                  <label for="contact-day">Preferred day</label>
+                  <input id="contact-day" name="preferredDay" type="text" placeholder="Tuesday morning">
+                </div>
+                <div class="contact-field">
+                  <label for="contact-insurance">Insurance</label>
+                  <input id="contact-insurance" name="insurance" type="text" placeholder="Aetna, Blue Cross, self-pay...">
+                </div>
+              </div>
+
+              <div class="contact-field">
+                <label for="contact-message">What would you like help with?</label>
+                <textarea id="contact-message" name="message" placeholder="Tell us what hurts, how long it has been happening, and what you want to get back to."></textarea>
+              </div>
+
+              <button class="contact-submit" type="submit"><span>Send Appointment Request</span><svg width="16" height="16"><use href="#icon-arrow"></use></svg></button>
+              <p class="form-status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
